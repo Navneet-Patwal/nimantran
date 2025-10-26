@@ -12,7 +12,7 @@ import {
 } from "@/components/ui/resizable-navbar";
 import { Heart, ShoppingCart, User } from "lucide-react";
 import { useState } from "react";
-import { Badge } from "../badge";
+import { Badge } from "../ui/badge";
 export function Header() {
   const navItems = [
     {

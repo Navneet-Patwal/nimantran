@@ -22,7 +22,7 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { Carousel, CarouselContent } from "../carousel";
+import { Carousel, CarouselContent } from "../ui/carousel";
 export const Herosection = () => {
 
 const images = [

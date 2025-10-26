@@ -1,12 +1,12 @@
-import { AboutSection } from "@/components/ui/Uui/AboutSection";
-import { CallToActionSection } from "@/components/ui/Uui/CallToAction";
-import { ContactSection } from "@/components/ui/Uui/ContactSection";
-import { DestinationsSection } from "@/components/ui/Uui/DestinationSection";
-import { Header } from "@/components/ui/Uui/Header";
-import { WhyChooseSection } from "@/components/ui/Uui/WhyChooseUs";
+import { AboutSection } from "@/components/Uui/AboutSection";
+import { CallToActionSection } from "@/components/Uui/CallToAction";
+import { ContactSection } from "@/components/Uui/ContactSection";
+import { DestinationsSection } from "@/components/Uui/DestinationSection";
+import { Header } from "@/components/Uui/Header";
+import { WhyChooseSection } from "@/components/Uui/WhyChooseUs";
 import { Mail, PhoneCall } from "lucide-react";
-import { Herosection } from "../components/ui/Uui/Herosection";
-import { Footer } from "@/components/ui/Uui/Footer";
+import { Herosection } from "../components/Uui/Herosection";
+import { Footer } from "@/components/Uui/Footer";
 
 export default function Home() {
   return (
