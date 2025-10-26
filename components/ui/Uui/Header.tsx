@@ -10,9 +10,10 @@ import {
   MobileNavToggle,
   MobileNavMenu,
 } from "@/components/ui/resizable-navbar";
-import { Heart, ShoppingCart } from "lucide-react";
+import { Heart, ShoppingCart, User } from "lucide-react";
 import { useState } from "react";
 import { Badge } from "../badge";
+import { link } from "fs";
 export function Header() {
   const navItems = [
     {
@@ -27,6 +28,10 @@ export function Header() {
       name: "Contact",
       link: "#contact",
     },
+    {
+      name: "Shop",
+      link: "#shop",
+    }
   ];
  
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -60,7 +65,13 @@ export function Header() {
                 5
               </Badge>
               </NavbarButton>
-            
+              <NavbarButton
+                onClick={() => setIsMobileMenuOpen(false)}
+                variant="primary"
+                className="rounded-full bg-primary"
+              >
+               <User className="h-5 w-5 text-white" />
+              </NavbarButton>
           </div>
         </NavBody>
  
