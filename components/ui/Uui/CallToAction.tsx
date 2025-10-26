@@ -3,7 +3,7 @@ import { Calendar, CalendarDays, Mail } from 'lucide-react';
 
 export const CallToActionSection = () => {
   return (
-    <section className="relative py-24 bg-header">
+    <section className="relative py-24 bg-header md:-mx-20 lg:-mx-20">
       <div className="container mx-auto px-4 text-center">
         <p className="text-primary text-sm font-semibold uppercase tracking-wider mb-4 animate-in fade-in slide-in-from-bottom-3 duration-500">
           START EXPLORING

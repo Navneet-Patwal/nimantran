@@ -31,7 +31,7 @@ export const ContactSection = () => {
   };
 
   return (
-    <section className="relative">
+    <section className="relative md:-mx-20 lg:-mx-20">
       {/* Hero Section */}
       <div 
         className="relative h-[400px] flex items-center justify-center bg-cover bg-center"

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { PhoneCall, Mail } from "lucide-react";
 
 
 
@@ -16,8 +17,9 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`antialiased`}
+        className={`antialiased md:mx-20 lg:mx-20` }
       >
+
         {children}
       </body>
     </html>

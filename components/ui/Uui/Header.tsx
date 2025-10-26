@@ -13,7 +13,6 @@ import {
 import { Heart, ShoppingCart, User } from "lucide-react";
 import { useState } from "react";
 import { Badge } from "../badge";
-import { link } from "fs";
 export function Header() {
   const navItems = [
     {

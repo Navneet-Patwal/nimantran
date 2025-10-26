@@ -1,6 +1,9 @@
 "use client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { AnimatePresence } from "framer-motion";
+import { useState, useEffect } from "react";
+import  Autoplay  from "embla-carousel-autoplay"
 import {
   Select,
   SelectContent,
@@ -19,17 +22,87 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import { motion } from "framer-motion";
+import { Carousel, CarouselContent } from "../carousel";
 export const Homesection2 = () => {
+
+const images = [
+  "../../assets/hero-nature.jpg",
+  "https://images.unsplash.com/photo-1630815751135-96cea6af1824?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1170",
+  "https://images.unsplash.com/photo-1618661057370-7cf87dfad271?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1074",
+]; // Add your background images here
+
+
+const [index, setIndex] = useState(0);
+  const [prevIndex, setPrevIndex] = useState(0);
+
+  const next = () => {
+    setPrevIndex(index);
+    setIndex((prev) => (prev + 1) % images.length);
+  };
+
+  const prev = () => {
+    setPrevIndex(index);
+    setIndex((prev) => (prev - 1 + images.length) % images.length);
+  };
+
+   useEffect(() => {
+    const timer = setInterval(next, 5000);
+    return () => clearInterval(timer);
+  }, []);
+
+
   return (
     <>
       <section className="relative min-h-[600px] flex items-center">
         {/* Background Image */}
-        <div className="absolute inset-0 z-0">
-          <img
-            src="../../assets/hero-nature.jpg"
+        <div className="absolute inset-0 z-0 md:-mx-20 lg:-mx-20 max-h-screen overflow-hidden">
+          {/* <Carousel
+      //     plugins={
+      //       [
+      //   Autoplay({
+      //     delay: 2500,
+      //   }),
+      // ]
+      //     }
+          opts={{
+        align: "start",
+        loop: true,
+        
+      }}
+      className=""
+          >
+            <CarouselContent>
+             {bgImages.map((src, index) => (
+                  <img
+            src={src}
             alt="Beautiful nature landscape"
-            className="w-full h-full object-cover"
+            className="w-full  h-full object-cover"
           />
+             )) }
+            </CarouselContent>
+          </Carousel> */}
+          <AnimatePresence mode="wait">
+         <motion.img
+        key={`prev-${prevIndex}`}
+        src={images[prevIndex]}
+        alt={`Slide ${prevIndex}`}
+        initial={{ opacity: 1 }}
+        animate={{ opacity: 0 }}
+        transition={{ duration: 1.5, ease: 'easeInOut' }}
+        className="absolute inset-0 w-full h-full object-cover"
+      />
+
+      {/* Current image (fade in) */}
+      <motion.img
+        key={`current-${index}`}
+        src={images[index]}
+        alt={`Slide ${index}`}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 1.5, ease: 'easeInOut' }}
+        className="absolute inset-0 w-full h-full object-cover"
+      />
+      </AnimatePresence>
         </div>
 
         <div className="container mx-auto px-4 relative z-10">
@@ -82,8 +155,8 @@ export const Homesection2 = () => {
               </div>
 
               {/* Navigation Arrows */}
-              <div className="flex gap-4 items-center">
-                <Button
+              <div className="hidden sm:flex gap-4 items-center">
+                <Button onClick={prev}
                   size="icon"
                   variant="ghost"
                   className="text-white hover:text-white hover:bg-white/20"
@@ -92,6 +165,7 @@ export const Homesection2 = () => {
                 </Button>
                 <div className="h-px w-16 bg-white/50" />
                 <Button
+                onClick={next}
                   size="icon"
                   variant="ghost"
                   className="text-white hover:text-white hover:bg-white/20"
@@ -102,27 +176,27 @@ export const Homesection2 = () => {
             </div>
 
             {/* Right Side - Search Form */}
-            <div className="animate-in fade-in slide-in-from-bottom-5 duration-700 delay-200 lg:ml-auto">
-              <div className="bg-white rounded-2xl p-6 shadow-2xl max-w-lg">
+            <div className="animate-in fade-in slide-in-from-bottom-5 duration-300 delay-200 lg:ml-auto lg:self-end lg:translate-y-12">
+              <div className="bg-muted rounded-2xl p-6 shadow-2xl max-w-lg">
                 <div className="grid grid-cols-2 gap-4">
                   <div className="relative col-span-2 lg:col-span-1">
                     <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
                     <Input
                       placeholder="Where are you going?"
-                      className="pl-10 h-12 border-0 bg-muted/50"
+                      className="pl-10 h-12 border-0 bg-white"
                     />
                   </div>
                   <div className="relative col-span-2 lg:col-span-1">
                     <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
                     <Input
                       placeholder="Tour date"
-                      className="pl-10 h-12 border-0 bg-muted/50"
+                      className="pl-10 h-12 border-0 bg-white"
                     />
                   </div>
                   <div className="relative col-span-2 lg:col-span-1">
                     <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
                     <Select>
-                      <SelectTrigger className="pl-10 h-12 border-0 bg-muted/50">
+                      <SelectTrigger className="pl-10 h-12 border-0 bg-white">
                         <SelectValue placeholder="All categories" />
                       </SelectTrigger>
                       <SelectContent>
@@ -147,9 +221,18 @@ export const Homesection2 = () => {
 
         {/* Scroll Indicator Dots */}
         <div className="absolute right-8 top-1/2 -translate-y-1/2 flex flex-col gap-2 z-10">
-          <div className="w-2 h-2 rounded-full bg-primary" />
-          <div className="w-2 h-2 rounded-full bg-white/50" />
-          <div className="w-2 h-2 rounded-full bg-white/50" />
+          <div  onClick={()=>setIndex(0)} className={`
+              w-3 h-3 rounded-full transition-all duration-300
+              ${index === 0 ? "bg-primary" : "bg-white/50"}
+            `} />
+          <div onClick={()=>setIndex(1)} className={`
+              w-3 h-3 rounded-full transition-all duration-300
+              ${index === 1 ? "bg-primary" : "bg-white/50"}
+            `}/>
+          <div  onClick={()=>setIndex(2)} className={`
+              w-3 h-3 rounded-full transition-all duration-300
+              ${index === 2 ? "bg-primary" : "bg-white/50"}
+            `}/>
         </div>
       </section>
 
@@ -157,7 +240,7 @@ export const Homesection2 = () => {
       <section className="bg-background py-12">
         <div className="container mx-auto  px-4">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 items-center text-center">
-            <div className="flex justify-center items-center">
+            <div className="flex flex-col md:flex-row justify-center items-center">
               <div className="text-4xl font-bold text-foreground mr-2 mb-2">
                 +250
               </div>
@@ -166,8 +249,8 @@ export const Homesection2 = () => {
                 <p className="text-muted-foreground text-left">around Moliva</p>
               </div>
             </div>
-            <div className="flex">
-              <div className="text-4xl font-bold text-foreground mb-2 mr-2">
+            <div className="flex flex-col md:flex-row">
+              <div className="text-4xl font-bold text-left text-foreground mb-2 mr-2">
                 +1.1M
               </div>
               <div>
@@ -176,7 +259,7 @@ export const Homesection2 = () => {
               </div>
             </div>
             <div>
-              <div className="flex items-center gap-2 mr-2 mb-2">
+              <div className="flex flex-col md:flex-row items-center gap-2 mr-2 mb-2">
                 <div className="text-4xl font-bold text-foreground">4.9</div>
                 <div>
                     <div className="flex gap-1">
@@ -189,8 +272,8 @@ export const Homesection2 = () => {
               </div>
               
             </div>
-            <div className="flex">
-              <div className="text-4xl font-bold text-foreground mr-2 mb-2">
+            <div className="flex flex-col md:flex-row">
+              <div className="text-4xl font-bold text-left text-foreground mr-2 mb-2">
                 +98%
               </div>
               <div>
