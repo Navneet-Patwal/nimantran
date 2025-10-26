@@ -5,7 +5,7 @@ import { DestinationsSection } from "@/components/ui/Uui/DestinationSection";
 import { Header } from "@/components/ui/Uui/Header";
 import { WhyChooseSection } from "@/components/ui/Uui/WhyChooseUs";
 import { Mail, PhoneCall } from "lucide-react";
-import { Homesection } from "@/components/ui/Uui/Herosection";
+import { Herosection } from "@/components/ui/Uui/Herosection";
 import { Footer } from "@/components/ui/Uui/Footer";
 
 export default function Home() {
@@ -20,7 +20,7 @@ export default function Home() {
                   </h1>
               </div>
    <Header/>
-   <Homesection/>
+   <Herosection/>
    <AboutSection/>
    <DestinationsSection/>
    <WhyChooseSection/>
