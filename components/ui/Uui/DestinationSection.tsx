@@ -7,19 +7,20 @@ import {
   CarouselItem,
   CarouselNext,
   CarouselPrevious,
-} from "@/components/ui/carousel"
+} from "@/components/ui/carousel";
+import Image from 'next/image';
 
 
 export const DestinationsSection = () => {
   const destinations = [
-    { name: 'Kalpeshwar', tours: 176, image: "../../../assets/destination-1.jpg" },
-    { name: 'Bansi Narayan', tours: 127, image: "../../../assets/destination-2.jpg" },
-    { name: 'Phuli Narayan', tours: 210, image: "../../../assets/destination-3.jpg" },
-    { name: 'Urgam Valley', tours: 155, image: "../../../assets/destination-4.jpg" },
-    { name: 'Kalpeshwar', tours: 176, image: "../../../assets/destination-1.jpg" },
-    { name: 'Bansi Narayan', tours: 127, image: "../../../assets/destination-2.jpg" },
-    { name: 'Phuli Narayan', tours: 210, image: "../../../assets/destination-3.jpg" },
-    { name: 'Urgam Valley', tours: 155, image: "../../../assets/destination-4.jpg" },
+    { name: 'Kalpeshwar', tours: 176, image: "/assets/destination-1.jpg" },
+    { name: 'Bansi Narayan', tours: 127, image: "/assets/destination-2.jpg" },
+    { name: 'Fyuli Narayan', tours: 210, image: "/assets/destination-3.jpg" },
+    { name: 'Urgam Valley', tours: 155, image: "/assets/destination-4.jpg" },
+    { name: 'Kalpeshwar', tours: 176, image: "/assets/destination-1.jpg" },
+    { name: 'Bansi Narayan', tours: 127, image: "/assets/destination-2.jpg" },
+    { name: 'Fyuli Narayan', tours: 210, image: "/assets/destination-3.jpg" },
+    { name: 'Urgam Valley', tours: 155, image: "/assets/destination-4.jpg" },
   ];
 
   return (
@@ -77,9 +78,11 @@ export const DestinationsSection = () => {
               style={{ animationDelay: `${index * 100}ms` }}
             >
               <div className="relative h-[400px] overflow-hidden">
-                <img
+                <Image
                   src={destination.image}
                   alt={destination.name}
+                  width={100}
+                  height={200}
                   className="w-full h-full object-cover rounded-xl transition-transform duration-700 group-hover:scale-110"
                 />
                 <div className="absolute  rounded-xl h-full inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />

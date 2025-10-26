@@ -45,7 +45,7 @@ export const ContactSection = () => {
       </div>
 
       {/* Contact Form and Info Section */}
-      <div className="container mx-auto px-4 py-16">
+      <div className="md:mx-20 lg:mx-20 py-16">
         <div className="grid md:grid-cols-2 gap-12 items-start">
           {/* Left Side - Contact Info */}
           <div>
@@ -65,7 +65,7 @@ export const ContactSection = () => {
               <div className="flex items-start gap-4">
                 <Phone className="w-6 h-6 text-primary flex-shrink-0 mt-1" />
                 <div>
-                  <p className="text-foreground font-medium">+91 +91 81269 78639</p>
+                  <p className="text-foreground font-medium">+91 81269 78639</p>
                 </div>
               </div>
               

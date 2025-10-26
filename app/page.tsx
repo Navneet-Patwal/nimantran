@@ -3,10 +3,10 @@ import { CallToActionSection } from "@/components/ui/Uui/CallToAction";
 import { ContactSection } from "@/components/ui/Uui/ContactSection";
 import { DestinationsSection } from "@/components/ui/Uui/DestinationSection";
 import { Header } from "@/components/ui/Uui/Header";
-import { HeroSection } from "@/components/ui/Uui/HeroSection";
 import { WhyChooseSection } from "@/components/ui/Uui/WhyChooseUs";
 import { Mail, PhoneCall } from "lucide-react";
-import { Homesection2 } from "@/components/ui/Uui/Herosection2";
+import { Homesection } from "@/components/ui/Uui/Herosection";
+import { Footer } from "@/components/ui/Uui/Footer";
 
 export default function Home() {
   return (
@@ -20,12 +20,13 @@ export default function Home() {
                   </h1>
               </div>
    <Header/>
-   <Homesection2/>
+   <Homesection/>
    <AboutSection/>
    <DestinationsSection/>
    <WhyChooseSection/>
    <CallToActionSection/>
    <ContactSection/>
+   <Footer />
     </div>
   );
 }
