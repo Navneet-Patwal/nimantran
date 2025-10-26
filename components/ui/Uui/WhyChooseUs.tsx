@@ -69,7 +69,7 @@ export const WhyChooseSection = () => {
             <p className="text-primary text-sm font-semibold uppercase tracking-wide mb-4">
               GREAT EXPERIENCE
             </p>
-            <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-6">
+            <h2 className="text-4xl md:text-5xl font-bold text-header mb-6">
               Why choose us
             </h2>
             <p className="text-muted-foreground text-lg mb-8 leading-relaxed">

@@ -2,7 +2,7 @@
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { MapPin, Calendar, Search, Play } from 'lucide-react';
+import { MapPin, Calendar, Search, Play, ChevronLeft, ChevronRight } from 'lucide-react';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
 
@@ -39,6 +39,7 @@ export const HeroSection = () => {
               >
                 EXPLORE <span className="ml-2">→</span>
               </Button>
+              
 
               <motion.div
   className="z-40"
@@ -71,45 +72,27 @@ export const HeroSection = () => {
   </Button>
 </motion.div>
             </div>
+            {/* Navigation Arrows */}
+              <div className="flex gap-4 items-center">
+                <Button
+                  size="icon"
+                  variant="ghost"
+                  className="text-white hover:text-white hover:bg-white/20"
+                >
+                  <ChevronLeft className="h-6 w-6" />
+                </Button>
+                <div className="h-px w-16 bg-white/50" />
+                <Button
+                  size="icon"
+                  variant="ghost"
+                  className="text-white hover:text-white hover:bg-white/20"
+                >
+                  <ChevronRight className="h-6 w-6" />
+                </Button>
+              </div>
           </div>
 
-          {/* Search Form */}
-          <div className="bg-white rounded-2xl p-6 shadow-2xl animate-in fade-in slide-in-from-bottom-5 duration-700 delay-200 mr-0">
-            <div className="grid md:grid-cols-2 gap-4">
-              <div className="relative">
-                <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                <Input
-                  placeholder="Where are you going?"
-                  className="pl-10 h-12 border-0 bg-muted/50"
-                />
-              </div>
-              <div className="relative">
-                <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                <Input
-                  placeholder="Tour date"
-                  className="pl-10 h-12 border-0 bg-muted/50"
-                />
-              </div>
-              <div className="relative">
-                <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                <Select>
-                  <SelectTrigger className="pl-10 h-12 border-0 bg-muted/50">
-                    <SelectValue placeholder="All categories" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="adventure">Adventure Tours</SelectItem>
-                    <SelectItem value="cultural">Cultural Tours</SelectItem>
-                    <SelectItem value="nature">Nature Tours</SelectItem>
-                    <SelectItem value="luxury">Luxury Tours</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-              <Button className="h-12 bg-primary hover:bg-primary/90 text-white font-semibold">
-                <Search className="mr-2 h-5 w-5" />
-                SEARCH
-              </Button>
-            </div>
-          </div>
+         
         </div>
       </div>
     </section>

@@ -67,7 +67,7 @@ export const AboutSection = () => {
             <p className="text-primary text-sm font-semibold uppercase tracking-wide mb-4">
               ABOUT US
             </p>
-            <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-6">
+            <h2 className="text-4xl md:text-5xl font-bold text-header mb-6">
              Nimantran Homestay Urgam
             </h2>
             <p className="text-muted-foreground text-lg mb-8 leading-relaxed">

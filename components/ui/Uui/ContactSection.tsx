@@ -65,7 +65,7 @@ export const ContactSection = () => {
               <div className="flex items-start gap-4">
                 <Phone className="w-6 h-6 text-primary flex-shrink-0 mt-1" />
                 <div>
-                  <p className="text-foreground font-medium">+91 98765 43210</p>
+                  <p className="text-foreground font-medium">+91 +91 81269 78639</p>
                 </div>
               </div>
               
