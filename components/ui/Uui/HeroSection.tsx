@@ -101,7 +101,7 @@ const [index, setIndex] = useState(0);
       <motion.img
         key={`current-${index}`}
         src={images[index]}
-        alt={`Slide ${index}`}
+        alt={`${alts[index]}`}
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 1.5, ease: 'easeInOut' }}
