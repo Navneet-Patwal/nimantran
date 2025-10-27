@@ -7,6 +7,7 @@ import {
   AccordionTrigger,
 } from '@/components/ui/accordion';
 import { CheckCircle2 } from 'lucide-react';
+import Image from 'next/image';
 
 
 export const WhyChooseSection = () => {
@@ -36,15 +37,17 @@ export const WhyChooseSection = () => {
           {/* Image Side */}
           <div className="relative animate-in fade-in slide-in-from-left-5 duration-700">
             <div className="relative rounded-3xl overflow-hidden shadow-2xl">
-              <img
-                src="../../../assets/why-choose.jpg"
+              <Image
+                src="https://images.unsplash.com/photo-1656725620852-25d04327e296?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=687"
                 alt="Why choose us"
+                height={600}
+                width={400}
                 className="w-full h-[600px] object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-secondary/40 to-transparent" />
+              {/* <div className="absolute inset-0 bg-gradient-to-t from-secondary/40 to-transparent" /> */}
               
               {/* Tripadvisor Rating */}
-              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white rounded-2xl p-6 shadow-xl text-center">
+              <div className="absolute top-1/2 left-3/4 -translate-x-1/2 -translate-y-1/2 bg-white rounded-2xl p-6 shadow-xl text-center">
                 <div className="text-5xl font-bold text-header mb-2">4.9</div>
                 <div className="flex gap-1 mb-3 justify-center">
                   {[...Array(5)].map((_, i) => (

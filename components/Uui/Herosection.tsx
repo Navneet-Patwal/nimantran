@@ -87,27 +87,27 @@ const [index, setIndex] = useState(0);
             </CarouselContent>
           </Carousel> */}
           <AnimatePresence mode="wait">
-         <motion.img
-        key={`prev-${prevIndex}`}
-        src={images[prevIndex]}
-        alt={`${alts[prevIndex]}`}
-        initial={{ opacity: 1 }}
-        animate={{ opacity: 0 }}
-        transition={{ duration: 1.5, ease: 'easeInOut' }}
-        className="absolute inset-0 w-full h-full object-cover"
-      />
+            <motion.img
+              key={`prev-${prevIndex}`}
+              src={images[prevIndex]}
+              alt={`${alts[prevIndex]}`}
+              initial={{ opacity: 1 }}
+              animate={{ opacity: 0 }}
+              transition={{ duration: 1.5, ease: "easeInOut" }}
+              className="absolute inset-0 w-full h-full object-cover"
+            />
 
-      {/* Current image (fade in) */}
-      <motion.img
-        key={`current-${index}`}
-        src={images[index]}
-        alt={`${alts[index]}`}
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 1.5, ease: 'easeInOut' }}
-        className="absolute inset-0 w-full h-full object-cover"
-      />
-      </AnimatePresence>
+            {/* Current image (fade in) */}
+            <motion.img
+              key={`current-${index}`}
+              src={images[index]}
+              alt={`${alts[index]}`}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 1.5, ease: "easeInOut" }}
+              className="absolute inset-0 w-full h-full object-cover"
+            />
+          </AnimatePresence>
         </div>
 
         <div className="container mx-auto px-4 relative z-10">
@@ -133,7 +133,7 @@ const [index, setIndex] = useState(0);
                   whileTap={{ scale: 0.95 }}
                 >
                   <Button
-                  name="Urgam Valley Video"
+                    name="Urgam Valley Video"
                     className="rounded-full bg-primary hover:bg-primary/90 h-14 w-14 relative shadow-2xl flex items-center justify-center"
                     size="icon"
                   >
@@ -143,14 +143,13 @@ const [index, setIndex] = useState(0);
                     <motion.div
                       className="absolute inset-0 rounded-full border-2 border-primary"
                       animate={{
-                        scale: [1, 1.5],
-                        opacity: [1, 0],
+                        scale: [1, 1.6, 1],
+                        opacity: [0.9, 0, 0],
                       }}
                       transition={{
-                        duration: 2,
+                        duration: 4,
                         repeat: Infinity,
-                        repeatType: "loop", 
-                        ease: "easeInOut", // gradual transition
+                        ease: "easeInOut",
                       }}
                     />
                   </Button>
@@ -159,7 +158,8 @@ const [index, setIndex] = useState(0);
 
               {/* Navigation Arrows */}
               <div className="hidden sm:flex gap-4 items-center">
-                <Button onClick={prev}
+                <Button
+                  onClick={prev}
                   size="icon"
                   variant="ghost"
                   className="text-white hover:text-white hover:bg-white/20"
@@ -168,7 +168,7 @@ const [index, setIndex] = useState(0);
                 </Button>
                 <div className="h-px w-16 bg-white/50" />
                 <Button
-                onClick={next}
+                  onClick={next}
                   size="icon"
                   variant="ghost"
                   className="text-white hover:text-white hover:bg-white/20"
@@ -224,18 +224,27 @@ const [index, setIndex] = useState(0);
 
         {/* Scroll Indicator Dots */}
         <div className="absolute right-8 top-1/2 -translate-y-1/2 flex flex-col gap-2 z-10">
-          <div  onClick={()=>setIndex(0)} className={`
+          <div
+            onClick={() => setIndex(0)}
+            className={`
               w-3 h-3 rounded-full transition-all duration-300
               ${index === 0 ? "bg-primary" : "bg-white/50"}
-            `} />
-          <div onClick={()=>setIndex(1)} className={`
+            `}
+          />
+          <div
+            onClick={() => setIndex(1)}
+            className={`
               w-3 h-3 rounded-full transition-all duration-300
               ${index === 1 ? "bg-primary" : "bg-white/50"}
-            `}/>
-          <div  onClick={()=>setIndex(2)} className={`
+            `}
+          />
+          <div
+            onClick={() => setIndex(2)}
+            className={`
               w-3 h-3 rounded-full transition-all duration-300
               ${index === 2 ? "bg-primary" : "bg-white/50"}
-            `}/>
+            `}
+          />
         </div>
       </section>
 

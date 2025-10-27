@@ -13,7 +13,18 @@ import {
 import { Heart, ShoppingCart, User } from "lucide-react";
 import { useState } from "react";
 import { Badge } from "../ui/badge";
+import { useCart } from "@/context/CartContext";
+import { useWishlist } from "@/context/WishlistContext";
+
 export function Header() {
+ 
+  const { cart } = useCart();
+  const { wishlist } = useWishlist();
+
+  // Calculate total items
+  const totalCartItems = cart.reduce((acc, item) => acc + item.quantity, 0);
+  const totalWishlistItems = wishlist.length;
+
   const navItems = [
     {
       name: "Home",
@@ -36,34 +47,37 @@ export function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
  
   return (
-    <div className="relative w-full">
+    <div className="w-full">
       <Navbar>
         {/* Desktop Navigation */}
         <NavBody>
           <NavbarLogo />
           <NavItems items={navItems} />
           <div className="flex items-center gap-4">
-            <NavbarButton
-                onClick={() => setIsMobileMenuOpen(false)}
+            <NavbarButton href="/cart"
+                onClick={() => {}}
                 variant="ghost"
                 className="w-full rounded-full bg-grey-200/50"
               >
                <ShoppingCart className="h-5 w-5" />
               <Badge className="absolute -top-1 -right-1 h-5 w-5 rounded-full p-0 flex items-center justify-center text-xs bg-primary">
-                3
+                {totalCartItems}
               </Badge>
               </NavbarButton>
 
-              <NavbarButton
+            
+            <NavbarButton
+                  href="/wishlist"
                 onClick={() => setIsMobileMenuOpen(false)}
                 variant="ghost"
                 className="w-full rounded-full bg-grey-200/50"
               >
                <Heart className="h-5 w-5" />
               <Badge className="absolute -top-1 -right-1 h-5 w-5 rounded-full p-0 flex items-center justify-center text-xs bg-primary">
-                5
+                {totalWishlistItems}
               </Badge>
               </NavbarButton>
+             
               <NavbarButton
                 onClick={() => setIsMobileMenuOpen(false)}
                 variant="primary"
@@ -71,6 +85,7 @@ export function Header() {
               >
                <User className="h-5 w-5 text-white" />
               </NavbarButton>
+              
           </div>
         </NavBody>
  
@@ -98,29 +113,36 @@ export function Header() {
                 <span className="block">{item.name}</span>
               </a>
             ))}
-            <div className="flex w-full flex-col gap-4">
-              {/* <NavbarButton
+            <div className="flex items-left gap-4">
+            <NavbarButton
                 onClick={() => setIsMobileMenuOpen(false)}
-                variant="primary"
-                className="w-full"
+                variant="ghost"
+                className="w-full rounded-full bg-grey-200/50"
               >
-                Login
-              </NavbarButton> */}
-              {/* <NavbarButton
-                onClick={() => setIsMobileMenuOpen(false)}
-                variant="primary"
-                className="w-full"
-              >
-                
-              </NavbarButton> */}
+               <ShoppingCart className="h-5 w-5" />
+              <Badge className="absolute -top-1 -right-1 h-5 w-5 rounded-full p-0 flex items-center justify-center text-xs bg-primary">
+                {totalCartItems}
+              </Badge>
+              </NavbarButton>
+
               <NavbarButton
                 onClick={() => setIsMobileMenuOpen(false)}
                 variant="ghost"
-                className="w-full rounded-full"
+                className="w-full rounded-full bg-grey-200/50"
               >
-               <ShoppingCart className="mr-2 h-4 w-4" />
+               <Heart className="h-5 w-5" />
+              <Badge className="absolute -top-1 -right-1 h-5 w-5 rounded-full p-0 flex items-center justify-center text-xs bg-primary">
+                {totalWishlistItems}
+              </Badge>
               </NavbarButton>
-            </div>
+              <NavbarButton
+                onClick={() => setIsMobileMenuOpen(false)}
+                variant="primary"
+                className="rounded-full bg-primary"
+              >
+               <User className="h-5 w-5 text-white" />
+              </NavbarButton>
+          </div>
           </MobileNavMenu>
         </MobileNav>
       </Navbar>

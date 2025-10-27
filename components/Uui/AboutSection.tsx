@@ -3,6 +3,7 @@ import { Badge } from '@/components/ui/badge';
 import { Award, BadgeIndianRupee, CalendarSync, CheckCircle2, CircleCheckBig } from 'lucide-react';
 import { title } from 'process';
 import { i } from 'framer-motion/client';
+import Image from 'next/image';
 
 
 export const AboutSection = () => {
@@ -37,9 +38,11 @@ export const AboutSection = () => {
               SINCE 1993 - 31 YEARS OF EXPERIENCE
             </div> */}
             <div className="relative rounded-3xl overflow-hidden shadow-2xl">
-              <img
-                src="../../../assets/about-travel.jpg"
-                alt="Travel experience"
+              <Image
+                src="https://images.unsplash.com/photo-1611542088053-8da2ed40f5bd?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=687"
+                alt="Nimantran Homestay Urgam"
+                width={400}
+                height={500}
                 className="w-full h-[500px] object-cover"
               />
               {/* Tripadvisor Badge */}

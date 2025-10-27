@@ -13,14 +13,14 @@ import Image from 'next/image';
 
 export const DestinationsSection = () => {
   const destinations = [
-    { name: 'Kalpeshwar', tours: 176, image: "/assets/destination-1.jpg" },
-    { name: 'Bansi Narayan', tours: 127, image: "/assets/destination-2.jpg" },
-    { name: 'Fyuli Narayan', tours: 210, image: "/assets/destination-3.jpg" },
-    { name: 'Urgam Valley', tours: 155, image: "/assets/destination-4.jpg" },
-    { name: 'Kalpeshwar', tours: 176, image: "/assets/destination-1.jpg" },
-    { name: 'Bansi Narayan', tours: 127, image: "/assets/destination-2.jpg" },
-    { name: 'Fyuli Narayan', tours: 210, image: "/assets/destination-3.jpg" },
-    { name: 'Urgam Valley', tours: 155, image: "/assets/destination-4.jpg" },
+    { name: 'Kalpeshwar', tours: 176, image: "https://images.unsplash.com/photo-1603643533507-b6ca915b6e2b?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=735" },
+    { name: 'Bansi Narayan', tours: 127, image: "https://images.unsplash.com/photo-1685208509027-f81d05e41cdf?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=687" },
+    { name: 'Fyuli Narayan', tours: 210, image: "https://plus.unsplash.com/premium_photo-1661963658751-20d8722883b4?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=687" },
+    { name: 'Urgam Valley', tours: 155, image: "https://images.unsplash.com/photo-1598527901414-3e9d8ecec353?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=735" },
+    { name: 'Kalpeshwar', tours: 176, image: "https://images.unsplash.com/photo-1517021897933-0e0319cfbc28?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=786" },
+    { name: 'Bansi Narayan', tours: 127, image: "https://images.unsplash.com/photo-1474140214938-f0295cf3d18e?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=687" },
+    { name: 'Fyuli Narayan', tours: 210, image: "https://plus.unsplash.com/premium_photo-1692660491259-5b05d6d91304?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=687" },
+    { name: 'Urgam Valley', tours: 155, image: "https://plus.unsplash.com/premium_photo-1669741909423-80af85d64064?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=688" },
   ];
 
   return (
