@@ -19,6 +19,8 @@ import {
   Star,
   ChevronLeft,
   ChevronRight,
+  CalendarPlus,
+  CalendarMinus,
 } from "lucide-react";
 import Image from "next/image";
 import { motion } from "framer-motion";
@@ -183,20 +185,22 @@ const [index, setIndex] = useState(0);
               <div className="bg-muted rounded-2xl p-6 shadow-2xl max-w-lg">
                 <div className="grid grid-cols-2 gap-4">
                   <div className="relative col-span-2 lg:col-span-1">
-                    <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                    <CalendarPlus className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
                     <Input
-                      placeholder="Where are you going?"
+                     type="date"
+                      placeholder="Check-In Date"
                       className="pl-10 h-12 border-0 bg-white"
                     />
                   </div>
                   <div className="relative col-span-2 lg:col-span-1">
-                    <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                    <CalendarMinus className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
                     <Input
-                      placeholder="Tour date"
+                    type="date"
+                      placeholder="Check-Out Date"
                       className="pl-10 h-12 border-0 bg-white"
                     />
                   </div>
-                  <div className="relative col-span-2 lg:col-span-1">
+                  {/* <div className="relative col-span-2 lg:col-span-1">
                     <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
                     <Select>
                       <SelectTrigger className="pl-10 h-12 border-0 bg-white">
@@ -204,15 +208,14 @@ const [index, setIndex] = useState(0);
                       </SelectTrigger>
                       <SelectContent>
                         <SelectItem value="adventure">
-                          Adventure Tours
                         </SelectItem>
-                        <SelectItem value="cultural">Cultural Tours</SelectItem>
-                        <SelectItem value="nature">Nature Tours</SelectItem>
-                        <SelectItem value="luxury">Luxury Tours</SelectItem>
+                        <SelectItem value="cultural"></SelectItem>
+                        <SelectItem value="nature"></SelectItem>
+                        <SelectItem value="luxury"></SelectItem>
                       </SelectContent>
                     </Select>
-                  </div>
-                  <Button className="h-12 bg-primary hover:bg-primary/90 text-white font-semibold col-span-2 lg:col-span-1">
+                  </div> */}
+                  <Button className="h-12 w-full bg-primary hover:bg-primary/90 text-white font-semibold col-span-2 lg:col-span-1">
                     <Search className="mr-2 h-5 w-5" />
                     SEARCH
                   </Button>
@@ -249,53 +252,59 @@ const [index, setIndex] = useState(0);
       </section>
 
       {/* Stats Section */}
-      {/* <section className="bg-background py-12">
-        <div className="container mx-auto  px-4">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 items-center text-center">
-            <div className="flex flex-col md:flex-row justify-center items-center">
-              <div className="text-4xl font-bold text-foreground mr-2 mb-2">
-                +250
-              </div>
-              <div>
-                <p className="text-muted-foreground text-left">Attractive tours</p>
-                <p className="text-muted-foreground text-left">around Moliva</p>
-              </div>
-            </div>
-            <div className="flex flex-col md:flex-row">
-              <div className="text-4xl font-bold text-left text-foreground mb-2 mr-2">
-                +1.1M
-              </div>
-              <div>
-                <p className="text-muted-foreground text-left">Clients from</p>
-                <p className="text-muted-foreground text-left">around the world</p>
-              </div>
-            </div>
-            <div>
-              <div className="flex flex-col md:flex-row items-center gap-2 mr-2 mb-2">
-                <div className="text-4xl font-bold text-foreground">4.9</div>
-                <div>
-                    <div className="flex gap-1">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} className="w-5 h-5 fill-gold text-gold" />
-                  ))}
-                </div>
-                <p className="text-muted-foreground text-left">On Tripadvisor</p>
-                </div>
-              </div>
-              
-            </div>
-            <div className="flex flex-col md:flex-row">
-              <div className="text-4xl font-bold text-left text-foreground mr-2 mb-2">
-                +98%
-              </div>
-              <div>
-                <p className="text-muted-foreground text-left">Our clients</p>
-                <p className="text-muted-foreground text-left">are satisfied</p>
-              </div>
-            </div>
-          </div>
+      <section className="bg-background py-12">
+  <div className="container mx-auto px-4">
+    <div className="grid grid-cols-2 md:grid-cols-4 gap-8 items-center text-center">
+      
+      {/* Guests Hosted */}
+      <div className="flex flex-col md:flex-row justify-center items-center">
+        <div className="text-4xl font-bold text-foreground mr-2 mb-2">
+          +25
         </div>
-      </section> */}
+        <div>
+          <p className="text-muted-foreground text-left">Happy guests</p>
+          <p className="text-muted-foreground text-left">in our first months</p>
+        </div>
+      </div>
+
+      {/* Local Experience */}
+      <div className="flex flex-col md:flex-row justify-center items-center">
+        <div className="text-4xl font-bold text-foreground mr-2 mb-2">
+          100%
+        </div>
+        <div>
+          <p className="text-muted-foreground text-left">Locally hosted</p>
+          <p className="text-muted-foreground text-left">authentic stays</p>
+        </div>
+      </div>
+
+      {/* Guest Reviews */}
+      <div className="flex flex-col md:flex-row items-center justify-center gap-2 mr-2 mb-2">
+        <div className="text-4xl font-bold text-foreground">4.9</div>
+        <div>
+          <div className="flex gap-1">
+            {[...Array(5)].map((_, i) => (
+              <Star key={i} className="w-5 h-5 fill-gold text-gold" />
+            ))}
+          </div>
+          <p className="text-muted-foreground text-left">Guest rating</p>
+          <p className="text-muted-foreground text-left">based on early stays</p>
+        </div>
+      </div>
+
+      {/* Vision / Future */}
+      <div className="flex flex-col md:flex-row justify-center items-center">
+        <div className="text-4xl font-bold text-foreground mr-2 mb-2">
+          +3
+        </div>
+        <div>
+          <p className="text-muted-foreground text-left">New experiences</p>
+          <p className="text-muted-foreground text-left">coming soon in 2025</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
     </>
   );
 };

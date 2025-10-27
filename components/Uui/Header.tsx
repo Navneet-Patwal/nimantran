@@ -35,8 +35,8 @@ export function Header() {
       link: "/about-nimantran-homestay-urgam",
     },
     {
-      name: "Contact",
-      link: "/contact-us",
+      name: "Blogs",
+      link: "/blogs",
     },
     {
       name: "Shop",
@@ -114,8 +114,8 @@ export function Header() {
               </a>
             ))}
             <div className="flex items-left gap-4">
-            <NavbarButton
-                onClick={() => setIsMobileMenuOpen(false)}
+            <NavbarButton href="/cart"
+                onClick={() => {}}
                 variant="ghost"
                 className="w-full rounded-full bg-grey-200/50"
               >
@@ -125,7 +125,9 @@ export function Header() {
               </Badge>
               </NavbarButton>
 
-              <NavbarButton
+            
+            <NavbarButton
+                  href="/wishlist"
                 onClick={() => setIsMobileMenuOpen(false)}
                 variant="ghost"
                 className="w-full rounded-full bg-grey-200/50"
@@ -135,6 +137,7 @@ export function Header() {
                 {totalWishlistItems}
               </Badge>
               </NavbarButton>
+             
               <NavbarButton
                 onClick={() => setIsMobileMenuOpen(false)}
                 variant="primary"
@@ -142,6 +145,7 @@ export function Header() {
               >
                <User className="h-5 w-5 text-white" />
               </NavbarButton>
+              
           </div>
           </MobileNavMenu>
         </MobileNav>

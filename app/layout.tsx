@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     siteName: "Nimantran Homestay Urgam",
     images: [
       {
-        url: "/images/preview.jpg",
+        url: "",
         width: 1200,
         height: 630,
         alt: "Nimantran Homestay Urgam view",

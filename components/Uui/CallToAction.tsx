@@ -18,7 +18,7 @@ export const CallToActionSection = () => {
             className="bg-primary hover:bg-primary/60 text-white font-semibold px-2 py-3 h-auto rounded-lg shadow-lg hover:shadow-xl transition-all duration-300"
           >
             <CalendarDays className="mr-1 h-5 w-5" />
-            BOOK TOURS
+            BOOK STAYS
           </Button>
           <Button 
             size="lg" 

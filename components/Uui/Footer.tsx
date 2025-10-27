@@ -54,22 +54,22 @@ export const Footer = () => {
             <h4 className="text-lg font-semibold mb-4 text-temple-gold">Quick Links</h4>
             <ul className="space-y-2">
               <li>
-                <Link href="#about" className="hover:text-temple-gold transition">
+                <Link href="/about-nimantran-homestay-urgam" className="hover:text-temple-gold transition">
                   About Us
                 </Link>
               </li>
               <li>
-                <Link href="#projects" className="hover:text-temple-gold transition">
-                  Our Projects
+                <Link href="/himalayan-products" className="hover:text-temple-gold transition">
+                  Shop
                 </Link>
               </li>
               <li>
-                <Link href="#achievements" className="hover:text-temple-gold transition">
-                  Achievements
+                <Link href="/blog" className="hover:text-temple-gold transition">
+                  Blogs
                 </Link>
               </li>
               <li>
-                <Link href="#contact" className="hover:text-temple-gold transition">
+                <Link href="/contact" className="hover:text-temple-gold transition">
                   Contact
                 </Link>
               </li>
@@ -86,7 +86,7 @@ export const Footer = () => {
               </div>
               <div className="flex justify-center md:justify-start items-center space-x-3">
                 <Phone className="h-5 w-5 text-temple-gold" />
-                <span>+91 94113 50151</span>
+                <span>+91 81269 78639</span>
               </div>
               <div className="flex justify-center md:justify-start items-center space-x-3">
                 <MapPin className="h-5 w-5 text-temple-gold" />

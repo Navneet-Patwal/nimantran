@@ -6,33 +6,41 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from '@/components/ui/accordion';
-import { CheckCircle2 } from 'lucide-react';
+import { Armchair, CheckCircle, CheckCircle2, HandPlatter, Sprout, Tent } from 'lucide-react';
 import Image from 'next/image';
 
 
 export const WhyChooseSection = () => {
   const reasons = [
-    {
-      title: 'Leading travel agency in Urgam',
-      content: 'With over 30 years of experience, we have established ourselves as the premier choice for travelers seeking authentic and memorable experiences in Moliva.',
-    },
-    {
-      title: 'Years of experience in tour operations',
-      content: 'Our team consists of seasoned professionals who have been organizing successful tours for decades, ensuring smooth and enjoyable trips for all our clients.',
-    },
-    {
-      title: 'Flexible tour packages and bookings',
-      content: 'We understand that every traveler is unique. That\'s why we offer customizable tour packages that can be tailored to your specific preferences and schedule.',
-    },
-    {
-      title: 'Best prices with attractive Offers',
-      content: 'Enjoy competitive pricing without compromising on quality. We regularly offer special deals and packages to make your dream vacation more affordable.',
-    },
-  ];
+  {
+    title: "Authentic Himalayan Homestay Experience",
+    icon: <Armchair className="w-5 h-5 text-primary" />,
+    content:
+      "Stay with a local family in Urgam Valley and experience true Himalayan hospitality. Enjoy home-cooked meals, peaceful mountain views, and the warmth of a traditional village lifestyle.",
+  },
+  {
+    title: "Run by Locals — Feel at Home, Not at a Hotel",
+    icon: <HandPlatter className="w-5 h-5 text-primary" />,
+    content:
+      "Nimantran Homestay is owned and managed by locals who treat every guest like family. Discover hidden trails, local traditions, and stories that only the people of Urgam can share.",
+  },
+  {
+    title: "Eco-Friendly & Sustainable Stay",
+    icon: <Sprout className="w-5 h-5 text-primary" />,
+    content:
+      "We care deeply about the mountains we call home. Our homestay follows sustainable practices — organic food from our garden, zero-plastic policy, and minimal environmental footprint.",
+  },
+  {
+    title: "Perfect for Trekkers, Nature Lovers, and Peace Seekers",
+    icon: <Tent className="w-5 h-5 text-primary" />,
+    content:
+      "Whether you’re trekking to Kalpeshwar Temple or just escaping city noise, Nimantran Homestay is your ideal base in the Himalayas — serene, scenic, and soulful.",
+  },
+];
 
   return (
-    <section className="py-20 bg-muted/30">
-      <div className="container mx-auto px-4">
+    <section className="py-20 md:-mx-20 lg:-mx-20 bg-muted/30">
+      <div className="md:mx-20 px-4">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           {/* Image Side */}
           <div className="relative animate-in fade-in slide-in-from-left-5 duration-700">
@@ -54,15 +62,15 @@ export const WhyChooseSection = () => {
                     <span key={i} className="text-yellow-400 text-xl">★</span>
                   ))}
                 </div>
-                <div className="text-sm text-muted-foreground mb-3">2394 reviews</div>
+                <div className="text-sm text-muted-foreground mb-3">Early reviews</div>
                 <Badge className="bg-primary text-white mb-3">Excellent</Badge>
-                <div className="text-sm font-semibold text-header">Tripadvisor</div>
+                <div className="text-sm font-semibold text-header"></div>
               </div>
 
               {/* Years Badge */}
               <div className="absolute bottom-8 left-8 bg-primary rounded-2xl p-8 text-white text-center shadow-xl">
-                <div className="text-6xl font-bold mb-2">+30</div>
-                <div className="text-sm font-semibold uppercase">Years of<br />Experience</div>
+                <div className="text-6xl font-bold mb-2">+15</div>
+                <div className="text-sm font-semibold uppercase">Months of<br />Experience</div>
               </div>
             </div>
           </div>
@@ -86,7 +94,7 @@ export const WhyChooseSection = () => {
                 <AccordionItem key={index} value={`item-${index}`} className="border-b">
                   <AccordionTrigger className="text-left font-semibold hover:text-primary py-4">
                     <div className="flex items-center gap-3">
-                      <CheckCircle2 className="h-5 w-5 text-primary flex-shrink-0" />
+                      {reason.icon}
                       <span>{reason.title}</span>
                     </div>
                   </AccordionTrigger>
@@ -98,7 +106,7 @@ export const WhyChooseSection = () => {
             </Accordion>
 
             <Button className="bg-primary hover:bg-primary/90 text-white px-8 h-12 rounded-full">
-              VIEW TOURS <span className="ml-2">→</span>
+              VIEW STAYS <span className="ml-2">→</span>
             </Button>
           </div>
         </div>

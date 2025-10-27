@@ -53,14 +53,14 @@ export const AboutSection = () => {
                     <span key={i} className="text-yellow-400">★</span>
                   ))}
                 </div>
-                <div className="text-sm text-muted-foreground mb-2">2394 reviews</div>
+                <div className="text-sm text-muted-foreground mb-2">Early reviews</div>
                 <Badge className="bg-primary text-white">Excellent</Badge>
-                <div className="mt-2  text-xs font-semibold bg-header text-secondary">Tripadvisor</div>
+                <div className="mt-2  text-xs font-semibold bg-header text-secondary"></div>
               </div>
               {/* Years Badge */}
               <div className="absolute bottom-8 left-8 bg-primary rounded-2xl p-6 text-white text-center shadow-xl">
-                <div className="text-5xl font-bold mb-2">+30</div>
-                <div className="text-sm font-semibold uppercase">Years of<br />Experience</div>
+                <div className="text-5xl font-bold mb-2">+15</div>
+                <div className="text-sm font-semibold uppercase">Months of<br />Experience</div>
               </div>
             </div>
           </div>

@@ -9,6 +9,7 @@ import { useState } from "react";
 import { useWishlist } from "@/context/WishlistContext";
 import { useCart } from "@/context/CartContext";
 import { products } from "@/data/products";
+import AddToCartButton from "@/components/Uui/AddToCartButton";
 
 
 
@@ -133,12 +134,7 @@ export default function HimalayanStore() {
                   <p className="text-emerald-700 font-bold mb-3">
                     ₹{product.price}
                   </p>
-                  <Button
-                    onClick={() => addToCart(product.id)}
-                    className="bg-primary text-white px-4 py-2 rounded-xl font-medium hover:bg-emerald-700 transition"
-                  >
-                    Add to Cart
-                  </Button>
+                  <AddToCartButton productId={product.id}/>
                 </div>
               </motion.div>
             );

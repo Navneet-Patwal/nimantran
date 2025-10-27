@@ -81,12 +81,12 @@ export default function TestimonialsCarousel() {
         </div>
         <div className="flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4 mt-4 md:mt-0">
           <p className="text-gray-700 text-sm sm:text-base">
-            <span className="font-bold text-lg sm:text-xl">+95K</span> Tour bookings
+            <span className="font-bold text-lg sm:text-xl">+100</span> Stay bookings
           </p>
           <p className="flex items-center gap-1 text-gray-700 text-sm sm:text-base">
             <span className="font-bold text-lg sm:text-xl">4.9</span>
             <Star className="h-4 w-4 sm:h-5 sm:w-5 text-gold fill-gold" />
-            <span className="text-xs sm:text-sm text-gray-500">(+85K reviews)</span>
+            <span className="text-xs sm:text-sm text-gray-500">(Guest reviews)</span>
           </p>
         </div>
       </div>
