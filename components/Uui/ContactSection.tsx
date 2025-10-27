@@ -8,7 +8,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from'@hookform/resolvers/zod';
 import * as z from 'zod';
 import { toast } from 'sonner';
-const contactHero = '../../../assets/contact-hero.jpg';
+const contactHero = 'https://images.unsplash.com/photo-1586618761884-a062d527523f?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1169';
 
 const contactSchema = z.object({
   name: z.string().trim().min(1, { message: "Name is required" }).max(100, { message: "Name must be less than 100 characters" }),
@@ -58,7 +58,7 @@ export const ContactSection = () => {
               <div className="flex items-start gap-4">
                 <MapPin className="w-6 h-6 text-primary flex-shrink-0 mt-1" />
                 <div>
-                  <p className="text-foreground font-medium">Nimantran Homestay Urgam,Urgam,Chamoli, Uttarakhand</p>
+                  <p className="text-foreground font-medium">Nimantran Homestay Urgam,<br/>Urgam, Joshimath <br/> Chamoli, Uttarakhand</p>
                 </div>
               </div>
               

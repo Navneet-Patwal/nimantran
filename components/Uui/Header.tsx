@@ -21,15 +21,15 @@ export function Header() {
     },
     {
       name: "About",
-      link: "#about",
+      link: "/about-nimantran-homestay-urgam",
     },
     {
       name: "Contact",
-      link: "#contact",
+      link: "/contact-us",
     },
     {
       name: "Shop",
-      link: "#shop",
+      link: "/himalayan-products",
     }
   ];
  
