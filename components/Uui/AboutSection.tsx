@@ -8,23 +8,30 @@ import Image from 'next/image';
 
 export const AboutSection = () => {
   const features = [
-    {
-        icon:<CircleCheckBig className="h-6 w-6 text-primary flex-shrink-0" />,
-        title:'Great travel experiences',
-    },
-    {
-        icon:<CalendarSync className="h-6 w-6 text-primary flex-shrink-0" />,
-        title:'Flexible itinerary options',
-    },
-    {
-        icon:<BadgeIndianRupee className="h-6 w-6 text-primary flex-shrink-0" />,
-        title:'Competitive pricing offers',
-    },
-    
-    {
-        icon:<Award className="h-6 w-6 text-primary flex-shrink-0" />,
-        title:'Leading industry reputation',
-    }
+   {
+    icon: <CircleCheckBig className="h-6 w-6 text-primary flex-shrink-0" />,
+    title: 'Authentic Urgam Valley travel experiences',
+    description:
+      'Immerse yourself in the natural beauty and local culture of Urgam Valley with guided homestay adventures and treks.',
+  },
+  {
+    icon: <CalendarSync className="h-6 w-6 text-primary flex-shrink-0" />,
+    title: 'Flexible itinerary options for every traveler',
+    description:
+      'Customize your trip duration, routes, and nearby destinations like Kalpeshwar and Joshimath to suit your schedule.',
+  },
+  {
+    icon: <BadgeIndianRupee className="h-6 w-6 text-primary flex-shrink-0" />,
+    title: 'Affordable and transparent pricing',
+    description:
+      'Enjoy competitive rates with no hidden costs — perfect for solo travelers, couples, and family stays in the Himalayas.',
+  },
+  {
+    icon: <Award className="h-6 w-6 text-primary flex-shrink-0" />,
+    title: 'Trusted by travelers across Uttarakhand',
+    description:
+      'Our local team and consistent 5-star reviews make us one of the most reputable homestay experiences in Urgam Valley.',
+  },
   ];
 
 
@@ -39,7 +46,7 @@ export const AboutSection = () => {
             </div> */}
             <div className="relative rounded-3xl overflow-hidden shadow-2xl">
               <Image
-                src="https://images.unsplash.com/photo-1611542088053-8da2ed40f5bd?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=687"
+                src="/assets/nimantran-homestay-urgam.jpeg"
                 alt="Nimantran Homestay Urgam"
                 width={400}
                 height={500}

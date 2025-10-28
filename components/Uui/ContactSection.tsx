@@ -8,8 +8,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from'@hookform/resolvers/zod';
 import * as z from 'zod';
 import { toast } from 'sonner';
-const contactHero = 'https://images.unsplash.com/photo-1586618761884-a062d527523f?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1169';
-
+const contactHero = "/assets/nandadevi-range.webp";
 const contactSchema = z.object({
   name: z.string().trim().min(1, { message: "Name is required" }).max(100, { message: "Name must be less than 100 characters" }),
   email: z.string().trim().email({ message: "Invalid email address" }).max(255, { message: "Email must be less than 255 characters" }),

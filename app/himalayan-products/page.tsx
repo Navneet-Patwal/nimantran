@@ -21,7 +21,7 @@ export default function HimalayanStore() {
   return (
     <main>
       {/* Header */}
-      <h1 className="text-2xl mb-4 font-bold text-primary">
+      <h1 className="text-2xl mb-4 lg:md:text-left text-center font-bold text-primary">
         Himalayan Products Store
       </h1>
 

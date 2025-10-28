@@ -61,7 +61,7 @@ export const BlogSection = () => {
         <div className="text-center mt-12">
           <Link
             href="/blog"
-            className="text-green-600 font-semibold hover:underline"
+            className="text-primary font-semibold hover:underline"
           >
             View all posts →
           </Link>
