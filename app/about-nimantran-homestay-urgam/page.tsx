@@ -107,8 +107,8 @@ const features = [
             className="relative h-[420px] rounded-3xl overflow-hidden shadow-xl"
           >
             <Image
-              src="https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?auto=format&fit=crop&w=900&q=80"
-              alt="Himalayan village near Nimantran Homestay"
+              src="https://plus.unsplash.com/premium_photo-1724409832241-44aefa67f262?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=687"
+              alt="Arial view of Nimantran Homestay in Urgam Valley"
               fill
               className="object-cover"
             />

@@ -79,6 +79,7 @@ export function Header() {
               </NavbarButton>
              
               <NavbarButton
+              href="/authentication"
                 onClick={() => setIsMobileMenuOpen(false)}
                 variant="primary"
                 className="rounded-full bg-primary"
@@ -139,6 +140,7 @@ export function Header() {
               </NavbarButton>
              
               <NavbarButton
+                href="/authentication"
                 onClick={() => setIsMobileMenuOpen(false)}
                 variant="primary"
                 className="rounded-full bg-primary"

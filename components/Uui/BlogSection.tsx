@@ -13,7 +13,7 @@ export const BlogSection = () => {
         {/* Section Header */}
         <div className="text-center mb-12">
           <p className="text-green-600 font-semibold tracking-widest uppercase">Useful Information</p>
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+          <h2 className="text-4xl md:text-5xl font-bold text-header mb-4">
             Urgam Valley Travel Insights
           </h2>
           <p className="text-gray-600 max-w-2xl mx-auto">
