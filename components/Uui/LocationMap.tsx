@@ -6,7 +6,7 @@ export default function LocationMap() {
           Find Us in the Heart of Urgam Valley
         </h2>
         <p className="text-header mb-8">
-          Easily reachable and surrounded by the Himalayas — your peaceful getaway awaits at Nimantran Homestay.
+          Easily reachable and surrounded by the Himalayas — your peaceful cozy stay awaits at Nimantran Homestay.
         </p>
 
         <div className="relative w-full h-[400px] rounded-2xl overflow-hidden shadow-lg">

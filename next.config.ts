@@ -6,7 +6,8 @@ const nextConfig: NextConfig = {
     domains: [
       "images.unsplash.com", // Unsplash images
       "plus.unsplash.com",   // (Optional: another Unsplash CDN)
-      "cdn.pixabay.com",     // (Optional: if you use Pixabay)
+      "cdn.pixabay.com",
+    // (Optional: if you use Pixabay)
     ],
   },
 };

@@ -6,10 +6,11 @@ import { WhyChooseSection } from "@/components/Uui/WhyChooseUs";
 import { Herosection } from "../components/Uui/Herosection";
 import TestimonialsCarousel from "@/components/Uui/Testimonial";
 import LocationMap  from "@/components/Uui/LocationMap";
+import { BlogSection } from "@/components/Uui/BlogSection";
 
 export default function Home() {
   return (
-    <div>
+    <main>
    <Herosection/>
    <AboutSection/>
    <DestinationsSection/>
@@ -18,6 +19,7 @@ export default function Home() {
    <TestimonialsCarousel/>
    <ContactSection/>
   <LocationMap/>
-    </div>
+  <BlogSection/>
+    </main>
   );
 }

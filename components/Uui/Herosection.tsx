@@ -41,6 +41,8 @@ const alts = [
 
 const [index, setIndex] = useState(0);
   const [prevIndex, setPrevIndex] = useState(0);
+  const [showVideo, setShowVideo] = useState(false);
+
 
   const next = () => {
     setPrevIndex(index);
@@ -135,7 +137,8 @@ const [index, setIndex] = useState(0);
                   whileTap={{ scale: 0.95 }}
                 >
                   <Button
-                    name="Urgam Valley Video"
+                    aria-label="Play Urgam Valley Video"
+                    onClick={() => setShowVideo(true)}
                     className="rounded-full bg-primary hover:bg-primary/90 h-14 w-14 relative shadow-2xl flex items-center justify-center"
                     size="icon"
                   >
@@ -304,6 +307,32 @@ const [index, setIndex] = useState(0);
       </div>
     </div>
   </div>
+  {/* Fullscreen video overlay */}
+{showVideo && (
+  <div className="fixed inset-0 bg-black/95 z-50 flex items-center justify-center">
+  <div className="relative w-full max-w-5xl aspect-video mx-4 rounded-2xl overflow-hidden shadow-2xl">
+    {/* YouTube video */}
+    <iframe
+      className="w-full h-full"
+      src="https://www.youtube.com/embed/kFI2Aiaa6WY?autoplay=1&mute=1&controls=0&rel=0&loop=1&playlist=kFI2Aiaa6WY"
+      title="Urgam Valley Cinematic"
+      allow="autoplay; encrypted-media"
+      allowFullScreen
+    ></iframe>
+
+    {/* Close button */}
+    <button
+      onClick={() => setShowVideo(false)}
+      className="absolute top-4 right-4 bg-black/60 hover:bg-black/80 text-white rounded-full w-10 h-10 flex items-center justify-center text-2xl font-bold transition-all"
+    >
+      ×
+    </button>
+  </div>
+</div>
+
+
+)}
+
 </section>
     </>
   );

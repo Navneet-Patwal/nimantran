@@ -112,4 +112,59 @@ export const products = [
 ];
 
 
-const cartProducts = []; // Example cart product IDs
+export const blogs = [
+  {
+    id: 1,
+    title: "How to Reach Urgam Valley: A Complete Travel Guide",
+    image: "https://images.unsplash.com/photo-1722067488394-c9fbc88debed?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=735",
+    date: "Oct 20 2025",
+    comments: 18,
+    views: 450,
+    slug: "how-to-reach-urgam-valley",
+  },
+  {
+    id: 2,
+    title: "Explore Kalpeshwar Temple: The Hidden Jyotirlinga of Uttarakhand",
+    image: "https://images.unsplash.com/photo-1615482869901-741464444488?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1160",
+    date: "Oct 15 2025",
+    comments: 25,
+    views: 720,
+    slug: "kalpeshwar-temple-guide",
+  },
+  {
+    id: 3,
+    title: "Top 5 Nearby Destinations to Visit from Urgam Valley",
+    image: "https://images.unsplash.com/photo-1735817984411-af719b6836c0?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1170",
+    date: "Oct 10 2025",
+    comments: 12,
+    views: 512,
+    slug: "nearby-destinations-from-urgam",
+  },
+  {
+    id: 4,
+    title: "Best Time to Visit Urgam Valley and Kalpeshwar",
+    image: "https://images.unsplash.com/photo-1711654077857-851614eb1b4f?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1228",
+    date: "Oct 5 2025",
+    comments: 8,
+    views: 328,
+    slug: "best-time-to-visit-urgam",
+  },
+  {
+    id: 5,
+    title: "Local Culture and Festivals of Urgam Valley",
+    image: "https://images.unsplash.com/photo-1549880338-65ddcdfd017b?auto=format&fit=crop&w=800&q=80",
+    date: "Sep 30 2025",
+    comments: 16,
+    views: 405,
+    slug: "urgam-valley-culture-festivals",
+  },
+  {
+    id: 6,
+    title: "Trekking Adventures around Urgam Valley",
+    image: "https://images.unsplash.com/photo-1666545382899-01244cf98153?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=735",
+    date: "Sep 25 2025",
+    comments: 30,
+    views: 980,
+    slug: "trekking-around-urgam",
+  },
+];

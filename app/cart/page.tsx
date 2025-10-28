@@ -18,7 +18,7 @@ export default function CartPage() {
     return (
       <section className="flex flex-col items-center justify-center py-24 text-center">
         <Image
-          src="https://illustrations.popsy.co/violet/shopping-bag.svg"
+          src="/icons/empty-shopping-cart.svg"
           alt="Empty cart"
           width={220}
           height={220}
