@@ -51,14 +51,14 @@ const features = [
   return (
     <main className="bg-background text-foreground">
       {/* HERO SECTION */}
-      <section className="relative h-[85vh] md:lg:-mx-20 flex items-center justify-center overflow-hidden">
-        <Image
-          src="/assets/nimantran-homestay-urgam.jpeg"
-          alt="Nimantran Homestay in Urgam Valley, Uttarakhand"
-          fill
-          priority
-          className="object-cover brightness-[0.55]"
-        />
+      <section
+        className="relative min-h-[82vh] text-center mb-4 md:-mx-20 lg:-mx-20 py-20 px-6 bg-cover bg-fixed"
+        style={{
+          backgroundImage:
+            "url('/assets/nimantran-homestay-urgam.jpeg')",
+        }}
+      >
+        
         <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/30 to-transparent" />
         <motion.div
           initial={{ opacity: 0, y: 40 }}
@@ -180,14 +180,13 @@ const features = [
           >
             {[
               'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80',
-              'https://images.unsplash.com/photo-1506744038036-46273834b3fb?auto=format&fit=crop&w=800&q=80',
+              '/assets/nimantran-homestay-urgam.jpeg',
               'https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=80',
-              'https://images.unsplash.com/photo-1549887534-4b8b56b9e8d4?auto=format&fit=crop&w=800&q=80',
+              '/assets/nimantran-homestay-arial-view.webp',
               'https://images.unsplash.com/photo-1543248939-ff40856f65d4?auto=format&fit=crop&w=800&q=80',
-              'https://images.unsplash.com/photo-1541425127033-6d4d24b2c9b0?auto=format&fit=crop&w=800&q=80',
-              'https://images.unsplash.com/photo-1533055640609-24b498dfd95d?auto=format&fit=crop&w=800&q=80',
-              'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=80',
-              'https://images.unsplash.com/photo-1528740561666-dc2479dc08ab?auto=format&fit=crop&w=800&q=80',
+              '/assets/nimantran-night-view.jpeg',
+              '/assets/urgam-valley.webp',
+              '/assets/nimantran-lobby.jpeg',
             ].map((src, i) => (
               <div key={i} className="relative overflow-hidden rounded-2xl group">
                 <Image
