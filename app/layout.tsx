@@ -45,7 +45,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`antialiased md:mx-20 lg:mx-20` }
+        className={`antialiased ` }
       >
         <CartProvider>
           <WishlistProvider>

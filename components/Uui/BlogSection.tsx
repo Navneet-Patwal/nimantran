@@ -9,7 +9,7 @@ import { blogs } from '@/data/products';
 export const BlogSection = () => {
   return (
     <section className="py-20 bg-muted/20">
-      <div className="container mx-auto px-4">
+      <div className="container px-4 md:lg:px-20">
         {/* Section Header */}
         <div className="text-center mb-12">
           <p className="text-green-600 font-semibold tracking-widest uppercase">Useful Information</p>

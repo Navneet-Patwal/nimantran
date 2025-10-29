@@ -64,7 +64,7 @@ const [index, setIndex] = useState(0);
     <>
       <section className="relative min-h-[600px] flex items-center">
         {/* Background Image */}
-        <div className="absolute inset-0 z-0 md:-mx-20 lg:-mx-20 max-h-screen overflow-hidden">
+        <div className="absolute inset-0 z-0  max-h-screen overflow-hidden">
           {/* <Carousel
       //     plugins={
       //       [

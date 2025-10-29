@@ -6,7 +6,7 @@ export const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="relative bg-header md:-mx-20 lg:-mx-20 text-white overflow-hidden">
+    <footer className="relative bg-header text-white overflow-hidden">
       {/* Optional Background Image */}
       <div
         className="absolute inset-0 bg-cover bg-center opacity-20"

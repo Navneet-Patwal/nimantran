@@ -1,7 +1,7 @@
 export default function LocationMap() {
   return (
-    <section className="py-16 md:-mx-20 lg:-mx-20 bg-muted/30">
-      <div className="max-w-6xl mx-auto text-center px-4">
+    <section className="py-16  bg-muted">
+      <div className="max-w-7xl mx-auto text-center px-4">
         <h2 className="text-3xl font-bold mb-4 text-header">
           Find Us in the Heart of Urgam Valley
         </h2>

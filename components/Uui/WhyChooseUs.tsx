@@ -39,7 +39,7 @@ export const WhyChooseSection = () => {
 ];
 
   return (
-    <section className="py-20 md:-mx-20 lg:-mx-20 bg-muted/30">
+    <section className="py-20  bg-muted/30">
       <div className="md:mx-20 px-4">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           {/* Image Side */}

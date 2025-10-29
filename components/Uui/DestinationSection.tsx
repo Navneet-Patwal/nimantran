@@ -25,7 +25,7 @@ export const DestinationsSection = () => {
 
   return (
     <section className="py-20 bg-background">
-      <div className="container mx-auto px-4">
+      <div className="container mx-auto px-4 md:lg:px-20">
         {/* Header */}
         <div className="flex justify-between items-end mb-12">
           <div>

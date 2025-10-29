@@ -36,8 +36,8 @@ export const AboutSection = () => {
 
 
   return (
-    <section className="py-20 bg-muted/30">
-      <div className="container mx-auto px-4">
+    <section className="py-20  bg-muted/30">
+      <div className="container mx-auto px-4  md:lg:px-20">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           {/* Image Side */}
           <div className="relative animate-in fade-in slide-in-from-left-5 duration-700">

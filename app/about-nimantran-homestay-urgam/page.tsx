@@ -4,9 +4,10 @@ import { motion } from 'framer-motion';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { Users, MapPin, Heart, Leaf, Mountain, Coffee, Camera } from 'lucide-react';
+import { Users, MapPin, Heart, Leaf, Mountain, Coffee, Camera, ChevronDown } from 'lucide-react';
 import { CallToActionSection } from '@/components/Uui/CallToAction';
 import { BlogSection } from '@/components/Uui/BlogSection';
+import { Info } from 'lucide-react';
 
 export default function AboutUs() {
 
@@ -49,10 +50,10 @@ const features = [
   ];
 
   return (
-    <main className="bg-background text-foreground">
+    <main className="bg-background overflow-x-hidden text-foreground">
       {/* HERO SECTION */}
       <section
-        className="relative min-h-[82vh] text-center mb-4 md:-mx-20 lg:-mx-20 py-20 px-6 bg-cover bg-fixed"
+        className="relative min-h-screen text-center  py-20 px-6 bg-cover bg-fixed"
         style={{
           backgroundImage:
             "url('/assets/nimantran-homestay-urgam.jpeg')",
@@ -61,8 +62,8 @@ const features = [
         
         <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/30 to-transparent" />
         <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
+          initial={{ opacity: 0, y: 60 }}
+          animate={{ opacity: 1, y:0 }}
           transition={{ duration: 0.8 }}
           className="relative z-10 text-center text-white px-6"
         >
@@ -74,6 +75,35 @@ const features = [
             all from the comfort of Nimantran Homestay.
           </p>
         </motion.div>
+
+        <motion.button
+          name="Urgam Valley Video"
+          className="absolute ripple-glow bottom-1/2 translate-y-2/2 left-1/2 -translate-x-1/2 rounded-full bg-primary hover:bg-primary/90 h-14 w-14 relative shadow-2xl flex glow-animation shimmer items-center justify-center"
+          animate={{
+            y: [0, 80, 0], 
+          }}
+          transition={{
+            duration: 3, // slow, smooth
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+        >
+          <ChevronDown className="h-6 w-6 text-white" />
+
+          {/* Smooth pulsing ring */}
+          <motion.div
+            className="absolute inset-0 rounded-full border-2 border-primary"
+            animate={{
+              scale: [1, 1.6, 1],
+              opacity: [0.9, 0, 0],
+            }}
+            transition={{
+              duration: 4,
+              repeat: Infinity,
+              ease: "easeInOut",
+            }}
+          />
+        </motion.button>
       </section>
 
       {/* OUR STORY */}
