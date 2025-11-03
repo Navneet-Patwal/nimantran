@@ -95,6 +95,7 @@ export default function TestimonialsCarousel() {
       <div className="relative flex items-center">
         {/* Left Button */}
         <Button
+        aria-label="left review carousel button"
           variant="secondary"
           onClick={prev}
           className="hidden sm:flex absolute left-0 z-10 text-white rounded-full border border-gray-300 bg-header p-2 shadow hover:bg-gray-100 hover:text-black"
@@ -124,7 +125,7 @@ export default function TestimonialsCarousel() {
                       className="h-12 w-12 rounded-full object-cover"
                     />
                     <div>
-                      <h4 className="font-semibold text-gray-900">{t.name}</h4>
+                      <h3 className="font-semibold text-gray-900">{t.name}</h3>
                       <p className="text-sm text-gray-500">{t.location}</p>
                     </div>
                   </div>
@@ -156,6 +157,7 @@ export default function TestimonialsCarousel() {
 
         {/* Right Button */}
         <Button
+          aria-label="right review caraousel button"
           variant="secondary"
           onClick={next}
           className="hidden sm:flex absolute right-0 z-10 text-white rounded-full border border-gray-300 bg-header p-2 shadow hover:bg-gray-100 hover:text-black"

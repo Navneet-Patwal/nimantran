@@ -46,7 +46,7 @@ export const AboutSection = () => {
             </div> */}
             <div className="relative rounded-3xl overflow-hidden shadow-2xl">
               <Image
-                src="/assets/nimantran-homestay-urgam.jpeg"
+                src="/assets/nimantran-homestay-urgam.webp"
                 alt="Nimantran Homestay Urgam"
                 width={400}
                 height={500}

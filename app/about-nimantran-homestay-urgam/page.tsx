@@ -56,7 +56,7 @@ const features = [
         className="relative min-h-screen text-center  py-20 px-6 bg-cover bg-fixed"
         style={{
           backgroundImage:
-            "url('/assets/nimantran-homestay-urgam.jpeg')",
+            "url('/assets/nimantran-homestay-urgam.webp')",
         }}
       >
         
@@ -210,7 +210,7 @@ const features = [
           >
             {[
               'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80',
-              '/assets/nimantran-homestay-urgam.jpeg',
+              '/assets/nimantran-homestay-urgam.webp',
               'https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=80',
               '/assets/nimantran-homestay-arial-view.webp',
               'https://images.unsplash.com/photo-1543248939-ff40856f65d4?auto=format&fit=crop&w=800&q=80',

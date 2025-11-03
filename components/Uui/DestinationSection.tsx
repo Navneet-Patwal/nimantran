@@ -13,14 +13,14 @@ import Image from 'next/image';
 
 export const DestinationsSection = () => {
   const destinations = [
-    { name: 'Kalpeshwar', tours: 176, image: "https://images.unsplash.com/photo-1603643533507-b6ca915b6e2b?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=735" },
+    { name: 'Kalpeshwar', tours: 176, image: "/assets/kalpeshwar.webp" },
     { name: 'Bansi Narayan', tours: 127, image: "https://images.unsplash.com/photo-1685208509027-f81d05e41cdf?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=687" },
     { name: 'Fyuli Narayan', tours: 210, image: "https://plus.unsplash.com/premium_photo-1661963658751-20d8722883b4?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=687" },
-    { name: 'Urgam Valley', tours: 155, image: "https://images.unsplash.com/photo-1598527901414-3e9d8ecec353?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=735" },
-    { name: 'Kalpeshwar', tours: 176, image: "https://images.unsplash.com/photo-1517021897933-0e0319cfbc28?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=786" },
-    { name: 'Bansi Narayan', tours: 127, image: "https://images.unsplash.com/photo-1474140214938-f0295cf3d18e?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=687" },
-    { name: 'Fyuli Narayan', tours: 210, image: "https://plus.unsplash.com/premium_photo-1692660491259-5b05d6d91304?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=687" },
-    { name: 'Urgam Valley', tours: 155, image: "https://plus.unsplash.com/premium_photo-1669741909423-80af85d64064?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=688" },
+    { name: 'Urgam Valley', tours: 155, image: "/assets/urgam-valley.webp" },
+    { name: 'Auli', tours: 176, image: "https://images.unsplash.com/photo-1664372912105-0f824435e707?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=687" },
+    { name: 'Badrinath', tours: 127, image: "https://images.unsplash.com/photo-1474140214938-f0295cf3d18e?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=687" },
+    { name: 'Mana Village', tours: 210, image: "https://plus.unsplash.com/premium_photo-1692660491259-5b05d6d91304?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=687" },
+    { name: 'Niti Valley', tours: 155, image: "https://plus.unsplash.com/premium_photo-1669741909423-80af85d64064?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=688" },
   ];
 
   return (
@@ -42,20 +42,20 @@ export const DestinationsSection = () => {
               <p className="text-muted-foreground text-sm">Attractive destinations</p>
             </div>
             <div className="hidden sm:block flex gap-2">
-              <Button
+              {/* <Button
                 size="icon"
                 variant="outline"
                 className="rounded-full bg-header text-white border-0 hover:bg-secondary/90"
               >
                 <ChevronLeft className="h-5 w-5" />
-              </Button>
-              <Button
+              </Button> */}
+              {/* <Button
                 size="icon"
                 variant="outline"
                 className="rounded-full bg-header text-white border-0 hover:bg-secondary/90"
               >
                 <ChevronRight className="h-5 w-5" />
-              </Button>
+              </Button> */}
             </div>
           </div>
         </div>
@@ -95,6 +95,7 @@ export const DestinationsSection = () => {
 
                 {/* Location Icon */}
                 <Button
+                  aria-label={destination.name}
                   size="icon"
                   className="absolute bottom-6 right-6 rounded-full bg-primary hover:bg-primary/90 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
                 >
@@ -111,6 +112,7 @@ export const DestinationsSection = () => {
         {/* View All Button */}
         <div className="text-center mt-12">
           <Button
+            aria-label='all destination page'
             variant="link"
             className="text-primary hover:text-primary/80 font-semibold"
           >

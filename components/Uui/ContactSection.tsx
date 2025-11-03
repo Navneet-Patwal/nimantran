@@ -30,7 +30,7 @@ export const ContactSection = () => {
   };
 
   return (
-    <section id="#contact" className="relative px-4 md:lg:px-0">
+    <section id="#contact" className="relative px-0">
       {/* Hero Section */}
       <div
         className="relative h-[400px] flex items-center justify-center bg-cover bg-center"

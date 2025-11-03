@@ -27,7 +27,7 @@ const categories = [
 
 const posts = [
   {
-    id: 'how-to-reach-urgam-valley',
+    slug: 'how-to-reach-urgam-valley',
     category: 'Local Attractions',
     title: 'How to Reach Urgam Valley: Complete Travel Guide',
     image: 'https://images.unsplash.com/photo-1677924519638-7add87a25cb0?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1170',
@@ -36,7 +36,7 @@ const posts = [
     views: 894,
   },
   {
-    id: 'kalpeshwar-temple-guide',
+    slug: 'kalpeshwar-temple-guide',
     category: 'Nearby Temples',
     title: 'Kalpeshwar Temple: A Peaceful Walk from Nimantran Homestay',
     image: 'https://images.unsplash.com/photo-1590246496809-b7f4b9025118?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=687',
@@ -45,7 +45,7 @@ const posts = [
     views: 1021,
   },
   {
-    id: 'urgam-trails-top5',
+    slug: 'urgam-trails-top5',
     category: 'Trekking & Nature',
     title: 'Top 5 Nature Trails Around Urgam Valley',
     image: 'https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=800&q=80',
@@ -54,7 +54,7 @@ const posts = [
     views: 1345,
   },
   {
-    id: 'nimantran-homestay-experience',
+    slug: 'nimantran-homestay-experience',
     category: 'Village Life',
     title: 'Experience Authentic Hospitality at Nimantran Homestay',
     image: 'https://images.unsplash.com/photo-1519824145371-296894a0daa9?auto=format&fit=crop&w=800&q=80',
@@ -63,7 +63,7 @@ const posts = [
     views: 987,
   },
   {
-    id: 'urgam-food-guide',
+    slug: 'urgam-food-guide',
     category: 'Food & Culture',
     title: 'Local Delicacies of Urgam: What to Eat at Nimantran Homestay',
     image: 'https://images.unsplash.com/photo-1565557623262-b51c2513a641?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1371',
@@ -72,7 +72,7 @@ const posts = [
     views: 1120,
   },
   {
-    id: 'photography-in-urgam',
+    slug: 'photography-in-urgam',
     category: 'Travel Tips',
     title: 'Photography Spots Around Urgam You Shouldn’t Miss',
     image: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80',
@@ -81,7 +81,7 @@ const posts = [
     views: 854,
   },
   {
-    id: 'best-time-to-visit-urgam',
+    slug: 'best-time-to-visit-urgam',
     category: 'Travel Tips',
     title: 'Best Time to Visit Urgam Valley for a Peaceful Stay',
     image: 'https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=800&q=80',
@@ -90,7 +90,7 @@ const posts = [
     views: 978,
   },
   {
-    id: 'local-festivals-urgam',
+    slug: 'local-festivals-urgam',
     category: 'Food & Culture',
     title: 'Local Festivals and Cultural Events in Urgam Valley',
     image: 'https://images.unsplash.com/photo-1606471191009-63994c53433b?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=627',
@@ -99,7 +99,7 @@ const posts = [
     views: 1012,
   },
   {
-    id: 'homestay-benefits',
+    slug: 'homestay-benefits',
     category: 'Accommodation',
     title: 'Why Choose Nimantran Homestay Over Hotels',
     image: 'https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=800&q=80',
@@ -108,7 +108,7 @@ const posts = [
     views: 750,
   },
   {
-    id: 'eco-friendly-tourism',
+    slug: 'eco-friendly-tourism',
     category: 'Trekking & Nature',
     title: 'Eco-Friendly Tourism Practices in Urgam Valley',
     image: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=80',
@@ -117,7 +117,7 @@ const posts = [
     views: 905,
   },
   {
-    id: 'temples-around-urgam',
+    slug: 'temples-around-urgam',
     category: 'Nearby Temples',
     title: 'Hidden Temples Around Urgam You Should Explore',
     image: 'https://images.unsplash.com/photo-1698723985345-f1456340f0a0?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1170',
@@ -126,7 +126,7 @@ const posts = [
     views: 1189,
   },
   {
-    id: 'village-life-urgam',
+    slug: 'village-life-urgam',
     category: 'Village Life',
     title: 'Life in Urgam: A Peek into Local Traditions',
     image: 'https://images.unsplash.com/photo-1580136579312-94651dfd596d?auto=format&fit=crop&w=800&q=80',
@@ -135,7 +135,7 @@ const posts = [
     views: 643,
   },
   {
-    id: 'short-treks-around-urgam',
+    slug: 'short-treks-around-urgam',
     category: 'Trekking & Nature',
     title: 'Short Treks Near Urgam for Beginners',
     image: 'https://images.unsplash.com/photo-1581526065478-73d78bd61a8d?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=687',
@@ -144,7 +144,7 @@ const posts = [
     views: 678,
   },
   {
-    id: 'yoga-in-the-himalayas',
+    slug: 'yoga-in-the-himalayas',
     category: 'Trekking & Nature',
     title: 'Yoga and Meditation Spots in Urgam Valley',
     image: 'https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=800&q=80',
@@ -153,7 +153,7 @@ const posts = [
     views: 589,
   },
   {
-    id: 'stories-from-nimantran',
+    slug: 'stories-from-nimantran',
     category: 'Village Life',
     title: 'Heartwarming Stories from Guests at Nimantran Homestay',
     image: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=800&q=80',
@@ -162,7 +162,7 @@ const posts = [
     views: 1014,
   },
   {
-    id: 'rivers-of-urgam',
+    slug: 'rivers-of-urgam',
     category: 'Local Attractions',
     title: 'Rivers and Streams That Bring Life to Urgam Valley',
     image: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80',
@@ -171,7 +171,7 @@ const posts = [
     views: 884,
   },
   {
-    id: 'travel-packing-list',
+    slug: 'travel-packing-list',
     category: 'Travel Tips',
     title: 'Travel Packing List for Your Trip to Urgam Valley',
     image: 'https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=800&q=80',
@@ -180,7 +180,7 @@ const posts = [
     views: 532,
   },
   {
-    id: 'winter-in-urgam',
+    slug: 'winter-in-urgam',
     category: 'Local Attractions',
     title: 'Winter Wonderland: Visiting Urgam Valley in December',
     image: 'https://images.unsplash.com/photo-1482192596544-9eb780fc7f66?auto=format&fit=crop&w=800&q=80',
@@ -189,7 +189,7 @@ const posts = [
     views: 1256,
   },
   {
-    id: 'local-markets-urgam',
+    slug: 'local-markets-urgam',
     category: 'Food & Culture',
     title: 'Exploring the Local Markets of Urgam Valley',
     image: 'https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=800&q=80',
@@ -198,7 +198,7 @@ const posts = [
     views: 745,
   },
   {
-    id: 'monsoon-urgam-valley',
+    slug: 'monsoon-urgam-valley',
     category: 'Trekking & Nature',
     title: 'Monsoon in Urgam Valley: A Photographer’s Paradise',
     image: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80',
@@ -292,7 +292,7 @@ export default function TravelInsight() {
         <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
           {pagePosts.map((post, i) => (
             <motion.div
-              key={post.id}
+              key={post.slug}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -338,7 +338,7 @@ export default function TravelInsight() {
               {/* Arrow button */}
               <div className="px-5 pb-5 flex justify-end">
                 <Link
-                  href={`/blog/${post.id}`}
+                  href={`/blogs/${post.slug}`}
                   className="h-10 w-10 bg-primary hover:bg-lime-600 rounded-full flex items-center justify-center text-white transition-all"
                 >
                   <ArrowRight className="h-5 w-5" />

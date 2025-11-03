@@ -21,13 +21,13 @@ export default function HimalayanStore() {
   return (
     <main>
       {/* Header */}
-      <h1 className="text-2xl mb-4 lg:md:text-left text-center font-bold text-primary">
+      <h1 className="text-2xl mb-4 lg:md:mx-20 lg:md:text-left text-center font-bold text-primary">
         Himalayan Products Store
       </h1>
 
       {/* Hero */}
       <section
-        className="relative min-h-[80vh] text-center mb-4 md:-mx-20 lg:-mx-20 py-20 px-6 bg-cover bg-center bg-fixed"
+        className="relative min-h-[80vh] text-center mb-4  py-20 px-6 bg-cover bg-center bg-fixed"
         style={{
           backgroundImage:
             "url('https://images.unsplash.com/photo-1761048168516-337c853bcf11?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1332')",

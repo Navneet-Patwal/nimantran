@@ -3,7 +3,7 @@
 import { CalendarDays, MessageSquare, Eye } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { blogs } from '@/data/products';
+import { blogs } from '@/data/blogs';
 
 
 export const BlogSection = () => {
@@ -25,7 +25,7 @@ export const BlogSection = () => {
         <div className="grid md:grid-cols-3 sm:grid-cols-2 gap-8">
           {blogs.map((blog) => (
             <Link
-              key={blog.id}
+              key={blog.slug}
               href={`/blog/${blog.slug}`}
               className="group bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-300"
             >
