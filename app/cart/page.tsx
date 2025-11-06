@@ -1,17 +1,25 @@
 "use client";
-
 import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Trash2 } from "lucide-react";
 import { useCart } from "@/context/CartContext";
-import { products } from "@/data/products"; // make sure this points to your product data
+import { useEffect, useState } from "react";
+import { getProducts } from "@/lib/supabase";
 
 export default function CartPage() {
   const { cart, removeFromCart } = useCart();
+  const [products, setProducts] = useState<any[]>([]);
 
-  // Filter items based on cart
+  useEffect(() => {
+    const loadProducts = async () => {
+      const data = await getProducts();
+      setProducts(data);
+    };
+    loadProducts();
+  }, []);
+
   const items = products.filter((p) => cart.find((item) => item.id === p.id));
 
   if (!items.length)
@@ -38,7 +46,6 @@ export default function CartPage() {
       </section>
     );
 
-  // Calculate total
   const totalPrice = items.reduce((acc, product) => {
     const item = cart.find((i) => i.id === product.id);
     return acc + product.price * (item?.quantity || 1);
@@ -54,7 +61,6 @@ export default function CartPage() {
         Your Cart
       </motion.h1>
 
-      {/* Product Grid */}
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
         {items.map((product, index) => {
           const item = cart.find((i) => i.id === product.id);
@@ -67,7 +73,6 @@ export default function CartPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: index * 0.05 }}
             >
-              {/* Remove button */}
               <motion.button
                 onClick={() => removeFromCart(product.id!)}
                 className="absolute top-3 right-3 z-10 p-2 rounded-full bg-white/80 backdrop-blur-sm shadow-md hover:bg-white transition"
@@ -76,7 +81,6 @@ export default function CartPage() {
                 <Trash2 className="h-5 w-5 text-rose-500" />
               </motion.button>
 
-              {/* Image */}
               <Link href={`/himalayan-products/${product.slug}`}>
                 <Image
                   src={product.image}
@@ -87,7 +91,6 @@ export default function CartPage() {
                 />
               </Link>
 
-              {/* Info */}
               <div className="p-5 text-center space-y-3">
                 <h3 className="font-semibold text-lg">{product.name}</h3>
                 <p className="text-emerald-700 font-bold text-lg">
@@ -107,7 +110,6 @@ export default function CartPage() {
         })}
       </div>
 
-      {/* Summary Section */}
       <motion.div
         className="bg-white p-8 rounded-2xl shadow-lg max-w-xl mx-auto text-center border border-gray-100"
         initial={{ opacity: 0, y: 40 }}
