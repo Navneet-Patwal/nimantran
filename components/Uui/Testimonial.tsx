@@ -49,7 +49,6 @@ export default function TestimonialsCarousel() {
   const [index, setIndex] = useState(0);
   const [visibleCount, setVisibleCount] = useState(3); // default for SSR
 
-  // ✅ Detect screen size after mount (client-only)
   useEffect(() => {
     const updateVisibleCount = () => {
       setVisibleCount(window.innerWidth < 640 ? 1 : 3);

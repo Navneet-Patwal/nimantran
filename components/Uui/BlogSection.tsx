@@ -3,10 +3,11 @@
 import { CalendarDays, MessageSquare, Eye } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { blogs } from '@/data/blogs';
 
+import { getBlogs } from '@/lib/supabase';
 
-export const BlogSection = () => {
+export const BlogSection = async () => {
+     const blogs = await getBlogs();
   return (
     <section className="py-20 bg-muted/20">
       <div className="container px-4 md:lg:px-20">
@@ -26,7 +27,7 @@ export const BlogSection = () => {
           {blogs.map((blog) => (
             <Link
               key={blog.slug}
-              href={`/blog/${blog.slug}`}
+              href={`/blogs/${blog.slug}`}
               className="group bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-300"
             >
               <div className="relative w-full h-48">
@@ -60,7 +61,7 @@ export const BlogSection = () => {
         {/* View All */}
         <div className="text-center mt-12">
           <Link
-            href="/blog"
+            href="/blogs"
             className="text-primary font-semibold hover:underline"
           >
             View all posts →

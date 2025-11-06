@@ -322,6 +322,7 @@ const [index, setIndex] = useState(0);
 
     {/* Close button */}
     <button
+      aria-label="video closing button"
       onClick={() => setShowVideo(false)}
       className="absolute top-4 right-4 bg-black/60 hover:bg-black/80 text-white rounded-full w-10 h-10 flex items-center justify-center text-2xl font-bold transition-all"
     >

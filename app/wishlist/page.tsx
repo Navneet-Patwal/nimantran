@@ -18,7 +18,7 @@ export default function WishlistPage() {
     return (
       <div className="flex flex-col items-center justify-center h-[70vh] text-center px-6">
         <Heart className="h-12 w-12 text-rose-400 mb-4" />
-        <h2 className="text-2xl font-semibold mb-2">Your wishlist is empty 💔</h2>
+        <h2 className="text-2xl font-semibold mb-2">Your wishlist is empty</h2>
         <p className="text-gray-600 mb-6">
           Browse our Himalayan products and add your favorites to your wishlist.
         </p>
