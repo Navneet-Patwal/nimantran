@@ -214,7 +214,7 @@ export default function AuthPage() {
                 className="w-full mt-4 flex items-center justify-center"
               >
                 <Image
-                  src="/google-icon.svg"
+                  src="/icons/google.svg"
                   alt="Google"
                   width={18}
                   height={18}
