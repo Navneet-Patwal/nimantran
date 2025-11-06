@@ -1,4 +1,4 @@
-import { blogs } from "@/data/blogs";
+
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import { ArrowLeft } from "lucide-react";
