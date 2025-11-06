@@ -8,7 +8,8 @@ import TestimonialsCarousel from "@/components/Uui/Testimonial";
 import LocationMap  from "@/components/Uui/LocationMap";
 import { BlogSection } from "@/components/Uui/BlogSection";
 
-export default function Home() {
+
+export default  function Home() {
   return (
     <main>
    <Herosection/>
@@ -19,7 +20,7 @@ export default function Home() {
    <TestimonialsCarousel/>
    <ContactSection/>
   <LocationMap/>
-  <BlogSection/>
+  <BlogSection />
     </main>
   );
 }

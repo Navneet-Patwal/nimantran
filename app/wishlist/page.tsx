@@ -1,18 +1,18 @@
+// app/wishlist/page.tsx
 "use client";
 
 import Image from "next/image";
 import Link from "next/link";
 import { useWishlist } from "@/context/WishlistContext";
-import { getProducts } from "@/lib/supabase";
 import { Button } from "@/components/ui/button";
 import { Heart, Trash2 } from "lucide-react";
 import { motion } from "framer-motion";
+import {products} from "@/data/products"
 
-export default async function WishlistPage() {
+
+
+export default function WishlistPage() {
   const { wishlist, toggleWishlist } = useWishlist();
-
-  // Match products that are in the wishlist
-  const products = await getProducts();
   const wishlistItems = products.filter((p) => wishlist.includes(p.id));
 
   if (wishlistItems.length === 0)

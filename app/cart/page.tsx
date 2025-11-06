@@ -6,19 +6,13 @@ import { Button } from "@/components/ui/button";
 import { Trash2 } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 import { useEffect, useState } from "react";
-import { getProducts } from "@/lib/supabase";
+import { products } from "@/data/products";
 
 export default function CartPage() {
   const { cart, removeFromCart } = useCart();
-  const [products, setProducts] = useState<any[]>([]);
+ 
 
-  useEffect(() => {
-    const loadProducts = async () => {
-      const data = await getProducts();
-      setProducts(data);
-    };
-    loadProducts();
-  }, []);
+ 
 
   const items = products.filter((p) => cart.find((item) => item.id === p.id));
 

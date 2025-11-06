@@ -7,6 +7,9 @@ import { Users, MapPin, Heart, Leaf, Mountain, Coffee, Camera, ChevronDown } fro
 import { CallToActionSection } from '@/components/Uui/CallToAction';
 import { BlogSection } from '@/components/Uui/BlogSection';
 
+
+
+
 export default function AboutUs() {
 const features = [
     {
@@ -231,7 +234,7 @@ const features = [
 
       {/* CTA */}
       <CallToActionSection/>
-      <BlogSection/>
+      <BlogSection />
     </main>
   );
 }

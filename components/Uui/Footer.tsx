@@ -64,7 +64,7 @@ export const Footer = () => {
                 </Link>
               </li>
               <li>
-                <Link href="/blog" className="hover:text-temple-gold transition">
+                <Link href="/blogs" className="hover:text-temple-gold transition">
                   Blogs
                 </Link>
               </li>

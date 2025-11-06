@@ -1,12 +1,12 @@
 'use client';
-
 import { CalendarDays, MessageSquare, Eye } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { getBlogs } from '@/lib/supabase';
+import { blogs } from "@/data/blogs"
 
-export const BlogSection = async () => {
-     const blogs = await getBlogs();
+
+export const BlogSection = () => {
+     
   return (
     <section className="py-20 bg-muted/20">
       <div className="container px-4 md:lg:px-20">
@@ -31,7 +31,7 @@ export const BlogSection = async () => {
             >
               <div className="relative w-full h-48">
                 <Image
-                  src={blog.image}
+                  src={blog.image!}
                   alt={blog.title}
                   fill
                   className="object-cover group-hover:scale-105 transition-transform duration-500"

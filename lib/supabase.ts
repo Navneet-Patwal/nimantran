@@ -29,19 +29,12 @@ interface Blog {
 };
 
 export async function getBlogs() {
-  // server-side: prefer using service role if you have RLS restricting reads
-  // const sb = supabaseAdmin();
-  const sb = supabase; // if you allowed public reads with policy
-  const { data, error } = await sb
+  const { data, error } = await supabase
     .from('blogs')
-    .select('*')
-    .order('created_at', { ascending: false });
+    .select('slug, title, image, category, date, comments, views')
+    .order('date', { ascending: false });
 
-  if (error) {
-    console.error('getBlogs error', error);
-    return [];
-  }
-  return data ?? [];
+  return { data, error };
 }
 
 export async function getBlogBySlug(slug: string) {

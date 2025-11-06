@@ -90,6 +90,8 @@ const [index, setIndex] = useState(0);
              )) }
             </CarouselContent>
           </Carousel> */}
+
+          
           <AnimatePresence mode="wait">
             <motion.img
               key={`prev-${prevIndex}`}
@@ -202,22 +204,7 @@ const [index, setIndex] = useState(0);
                       placeholder="Check-Out Date"
                       className="pl-10 h-12 border-0 bg-white"
                     />
-                  </div>
-                  {/* <div className="relative col-span-2 lg:col-span-1">
-                    <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                    <Select>
-                      <SelectTrigger className="pl-10 h-12 border-0 bg-white">
-                        <SelectValue placeholder="All categories" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="adventure">
-                        </SelectItem>
-                        <SelectItem value="cultural"></SelectItem>
-                        <SelectItem value="nature"></SelectItem>
-                        <SelectItem value="luxury"></SelectItem>
-                      </SelectContent>
-                    </Select>
-                  </div> */}
+                 </div>
                   <Button className="h-12 w-full bg-primary hover:bg-primary/90 text-white font-semibold col-span-2 lg:col-span-1">
                     <Search className="mr-2 h-5 w-5" />
                     SEARCH
