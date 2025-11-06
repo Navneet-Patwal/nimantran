@@ -1,5 +1,5 @@
 import { Button } from '@/components/ui/button';
-import { Calendar, CalendarDays, Mail } from 'lucide-react';
+import {  CalendarDays, Mail } from 'lucide-react';
 
 export const CallToActionSection = () => {
   return (

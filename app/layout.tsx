@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { PhoneCall, Mail } from "lucide-react";
 import FloatingWhatsAppButton from "@/components/Uui/WhatsappButton";
 import { Header } from "@/components/Uui/Header";
 import { ContactHeader } from "@/components/Uui/ContactHeader";

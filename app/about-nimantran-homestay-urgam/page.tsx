@@ -1,5 +1,4 @@
 'use client';
-
 import { motion } from 'framer-motion';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
@@ -7,10 +6,8 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Users, MapPin, Heart, Leaf, Mountain, Coffee, Camera, ChevronDown } from 'lucide-react';
 import { CallToActionSection } from '@/components/Uui/CallToAction';
 import { BlogSection } from '@/components/Uui/BlogSection';
-import { Info } from 'lucide-react';
 
 export default function AboutUs() {
-
 const features = [
     {
       icon: <Heart className="h-8 w-8 text-white" />,

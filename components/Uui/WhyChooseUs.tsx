@@ -6,7 +6,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from '@/components/ui/accordion';
-import { Armchair, CheckCircle, CheckCircle2, HandPlatter, Sprout, Tent } from 'lucide-react';
+import { Armchair, HandPlatter, Sprout, Tent } from 'lucide-react';
 import Image from 'next/image';
 
 

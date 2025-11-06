@@ -1,14 +1,10 @@
 "use client";
-
-import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
-import { ChevronDown, LucidePackageSearch,Heart } from "lucide-react";
+import { LucidePackageSearch,Heart } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
 import { useWishlist } from "@/context/WishlistContext";
 import { useCart } from "@/context/CartContext";
-import { products } from "@/data/products";
 import AddToCartButton from "@/components/Uui/AddToCartButton";
 
 type Product = {

@@ -3,15 +3,16 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useWishlist } from "@/context/WishlistContext";
-import { products } from "@/app/himalayan-products/[slug]/page"; // ✅ adjust if your products file is elsewhere
+import { getProducts } from "@/lib/supabase";
 import { Button } from "@/components/ui/button";
 import { Heart, Trash2 } from "lucide-react";
 import { motion } from "framer-motion";
 
-export default function WishlistPage() {
+export default async function WishlistPage() {
   const { wishlist, toggleWishlist } = useWishlist();
 
   // Match products that are in the wishlist
+  const products = await getProducts();
   const wishlistItems = products.filter((p) => wishlist.includes(p.id));
 
   if (wishlistItems.length === 0)

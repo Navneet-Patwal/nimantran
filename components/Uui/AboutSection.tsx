@@ -1,8 +1,6 @@
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Award, BadgeIndianRupee, CalendarSync, CheckCircle2, CircleCheckBig } from 'lucide-react';
-import { title } from 'process';
-import { i } from 'framer-motion/client';
 import Image from 'next/image';
 
 
