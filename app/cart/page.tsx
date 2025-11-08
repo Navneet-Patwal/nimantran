@@ -121,9 +121,11 @@ export default function CartPage() {
           <span>Total:</span>
           <span>₹{totalPrice.toLocaleString()}</span>
         </div>
-        <Button className="bg-primary text-white px-8 py-3 rounded-xl text-lg font-medium hover:bg-primary/90 transition">
+        <Link
+        href="/checkout"
+         className="bg-primary text-white px-8 py-3 rounded-xl text-lg font-medium hover:bg-primary/90 transition">
           Proceed to Checkout
-        </Button>
+        </Link>
       </motion.div>
     </section>
   );

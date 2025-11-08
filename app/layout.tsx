@@ -6,6 +6,7 @@ import { ContactHeader } from "@/components/Uui/ContactHeader";
 import { Footer } from "@/components/Uui/Footer";
 import { CartProvider } from "@/context/CartContext";
 import { WishlistProvider } from "@/context/WishlistContext";
+import { AuthProvider } from "@/context/AuthProvider";
 
 
 
@@ -36,6 +37,8 @@ export const metadata: Metadata = {
 
 
 
+
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -45,7 +48,7 @@ export default function RootLayout({
     <html lang="en">
       <body
         className={`antialiased ` }
-      >
+      ><AuthProvider>
         <CartProvider>
           <WishlistProvider>
              <ContactHeader/>
@@ -57,7 +60,7 @@ export default function RootLayout({
          <Footer />
           </WishlistProvider>
         </CartProvider>
-        
+        </AuthProvider>
       </body>
     </html>
   );

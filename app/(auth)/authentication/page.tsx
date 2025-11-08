@@ -12,7 +12,6 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import {
   Form,
   FormControl,
-  FormDescription,
   FormField,
   FormItem,
   FormLabel,
@@ -54,7 +53,9 @@ export default function AuthPage() {
         const { data, error } = await supabase.auth.signUp({
           email: values.email,
           password: values.password,
-          options: { data: { name: values.name } },
+          options: { data: { name: values.name } ,
+        emailRedirectTo: `${window.location.origin}/callback`,
+        },
         })
         if (error) throw error
         setMessage('Account created! Please check your email to confirm.')
