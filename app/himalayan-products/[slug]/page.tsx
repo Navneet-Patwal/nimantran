@@ -43,9 +43,7 @@ export default async function ProductPage({
         <div
         >
           <h1 className="text-4xl font-bold mb-3">{prodt.name}</h1>
-          <p className="text-gray-600 mb-5 leading-relaxed">
-            {prodt.description}
-          </p>
+          <div className="prose prose-lg max-w-none prose-p:text-[#3f3f3f] prose-headings:text-[#2b2b2b] prose-a:text-[#a87d5d]" dangerouslySetInnerHTML={{ __html: prodt.description }} />
           <p className="text-emerald-700 text-2xl font-bold mb-6">
             ₹{prodt.price}
           </p>

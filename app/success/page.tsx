@@ -1,11 +1,60 @@
 'use client'
-import { useRouter } from 'next/navigation'
-import { CheckCircle } from 'lucide-react'
-import { Button } from '@/components/ui/button'
-import { motion } from 'framer-motion'
+import { redirect, useRouter } from 'next/navigation';
+import { supabase } from '@/lib/supabase';
+import { CheckCircle } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { motion } from 'framer-motion';
+import { useEffect, useState } from 'react';
 
-export default function SuccessPage() {
-  const router = useRouter()
+export default function SuccessPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ token?: string }>;
+}) {
+  const router = useRouter();
+  const [valid, setValid] = useState(false);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    (async () => {
+      const params = await searchParams; // ✅ await it
+      const token = params?.token;
+      console.log("✅ Token in success page:", token);
+
+      if (!token) {
+        router.replace('/');
+        return;
+      }
+
+      // Validate token
+      const { data, error } = await supabase
+        .from('orders')
+        .select('*')
+        .eq('access_token', token)
+        .gt('expires_at', new Date().toISOString())
+        .single();
+
+      if (error || !data) {
+        router.replace('/');
+        return;
+      }
+
+      setValid(true);
+      setLoading(false);
+    })();
+  }, [router, searchParams]);
+
+  if (loading) {
+    return (
+      <main className="flex items-center justify-center min-h-screen">
+        <p>Validating payment...</p>
+      </main>
+    );
+  }
+
+  if (!valid) {
+    return null;
+  }
 
   return (
     <main className="flex flex-col items-center justify-center min-h-screen bg-green-50 px-6">
@@ -44,7 +93,6 @@ export default function SuccessPage() {
           </Button>
         </div>
       </motion.div>
-
     </main>
-  )
+  );
 }

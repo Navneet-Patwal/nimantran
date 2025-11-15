@@ -15,6 +15,7 @@ import { useState } from "react";
 import { Badge } from "../ui/badge";
 import { useCart } from "@/context/CartContext";
 import { useWishlist } from "@/context/WishlistContext";
+import useAuth from "@/hooks/useAuth";
 
 export function Header() {
  
@@ -45,6 +46,8 @@ export function Header() {
   ];
  
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  const {user , loading} = useAuth();
  
   return (
     <div className="w-full">
@@ -79,7 +82,7 @@ export function Header() {
               </NavbarButton>
              
               <NavbarButton
-              href="/authentication"
+              href={user?'/dashboard':'/authentication'}
                 onClick={() => setIsMobileMenuOpen(false)}
                 variant="primary"
                 className="rounded-full bg-primary"
@@ -140,7 +143,7 @@ export function Header() {
               </NavbarButton>
              
               <NavbarButton
-                href="/authentication"
+                href={user?'/dashboard':'/authentication'}
                 onClick={() => setIsMobileMenuOpen(false)}
                 variant="primary"
                 className="rounded-full bg-primary"

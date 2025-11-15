@@ -10,40 +10,26 @@ export default function CheckoutClient({ user }: { user: any }) {
   const { cart, clearCart } = useCart()
   const router = useRouter()
   const [loading, setLoading] = useState(false)
-   const items = products.filter((p) => cart.find((item) => item.id === p.id));
 
-  const totalAmount =  items.reduce((acc, product) => {
-    const item = cart.find((i) => i.id === product.id);
-    return acc + product.price * (item?.quantity || 1);
-  }, 0);
+  const items = products.filter((p) =>
+    cart.find((item) => item.id === p.id)
+  )
 
+  const totalAmount = items.reduce((acc, product) => {
+    const item = cart.find((i) => i.id === product.id)
+    return acc + product.price * (item?.quantity || 1)
+  }, 0)
 
   const handlePayment = async () => {
     if (!cart.length) return alert('Your cart is empty.')
     setLoading(true)
 
-    // Create Razorpay order on backend
     const orderRes = await fetch('/api/create-order', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ amount: totalAmount }),
-    });
-
- 
-
-    if (!orderRes.ok) throw new Error('Order creation failed');
-
+    })
     const order = await orderRes.json()
-     console.log("order: ",order);
-    if (!(window as any).Razorpay)
-      throw new Error('Razorpay SDK not loaded');
-
-    if (order.error) {
-  alert("Error creating order: " + order.error);
-  setLoading(false);
-  return;
-}
-
 
     const options = {
       key: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID,
@@ -53,26 +39,28 @@ export default function CheckoutClient({ user }: { user: any }) {
       description: 'Order Payment',
       order_id: order.id,
       handler: async function (response: any) {
-  console.log("🧾 Payment successful:", response); // <--- add this
-  try {
-    const res = await fetch('/api/save-order', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        user_id: user?.id,
-        items: cart,
-        amount: totalAmount,
-        payment_id: response.razorpay_payment_id,
-      }),
-    });
-    const result = await res.json();
-    console.log("💾 Order save response:", result);
-  } catch (err) {
-    console.error("❌ Error saving order:", err);
-  }
-  clearCart();
-  router.push('/success');
-},
+        const saveRes = await fetch('/api/save-order', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            user_id: user.id,
+            items: cart,
+            amount: totalAmount,
+            payment_id: response.razorpay_payment_id,
+          }),
+        })
+
+        const data = await saveRes.json();
+        console.log("data after save order",data);
+        clearCart()
+
+        
+        if (data.access_token) {
+          router.push(`/success?token=${data.access_token}`)
+        } else {
+          router.push('/')
+        }
+      },
       prefill: { name: user.email, email: user.email },
       theme: { color: '#4CAF50' },
     }
