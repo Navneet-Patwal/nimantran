@@ -40,81 +40,50 @@ const alts = [
 ]
 
 const [index, setIndex] = useState(0);
-  const [prevIndex, setPrevIndex] = useState(0);
+const [prevIndex, setPrevIndex] = useState(0);
   const [showVideo, setShowVideo] = useState(false);
 
+useEffect(() => {
+  const timer = setInterval(() => {
+    setIndex((i) => (i + 1) % images.length);
+  }, 6000);
 
-  const next = () => {
-    setPrevIndex(index);
-    setIndex((prev) => (prev + 1) % images.length);
-  };
+  return () => clearInterval(timer);
+}, []);
 
-  const prev = () => {
-    setPrevIndex(index);
-    setIndex((prev) => (prev - 1 + images.length) % images.length);
-  };
+const next = () => setIndex((i) => (i + 1) % images.length);
+const prev = () => setIndex((i) => (i - 1 + images.length) % images.length);
 
-   useEffect(() => {
-    const timer = setInterval(next, 5000);
-    return () => clearInterval(timer);
-  }, []);
+
+const scrollToNext = () => {
+  const next = document.getElementById("about-section");
+  if (next) {
+    next.scrollIntoView({ behavior: "smooth" });
+  }
+};
+
+
 
 
   return (
     <>
       <section className="relative min-h-[600px] flex items-center">
-        {/* Background Image */}
-        <div className="absolute inset-0 z-0  max-h-screen overflow-hidden">
-          {/* <Carousel
-      //     plugins={
-      //       [
-      //   Autoplay({
-      //     delay: 2500,
-      //   }),
-      // ]
-      //     }
-          opts={{
-        align: "start",
-        loop: true,
-        
-      }}
-      className=""
-          >
-            <CarouselContent>
-             {bgImages.map((src, index) => (
-                  <img
-            src={src}
-            alt="Beautiful nature landscape"
-            className="w-full  h-full object-cover"
-          />
-             )) }
-            </CarouselContent>
-          </Carousel> */}
+        {/* Background Carousel */}
+<div className="absolute inset-0 z-0 max-h-screen overflow-hidden">
+  <AnimatePresence>
+    <motion.img
+      key={index} 
+      src={images[index]}
+      alt={alts[index]}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 2, ease: "easeInOut" }}
+      className="absolute inset-0 w-full h-full object-cover"
+    />
+  </AnimatePresence>
+</div>
 
-          
-          <AnimatePresence mode="wait">
-            <motion.img
-              key={`prev-${prevIndex}`}
-              src={images[prevIndex]}
-              alt={`${alts[prevIndex]}`}
-              initial={{ opacity: 1 }}
-              animate={{ opacity: 0 }}
-              transition={{ duration: 1.5, ease: "easeInOut" }}
-              className="absolute inset-0 w-full h-full object-cover"
-            />
-
-            {/* Current image (fade in) */}
-            <motion.img
-              key={`current-${index}`}
-              src={images[index]}
-              alt={`${alts[index]}`}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 1.5, ease: "easeInOut" }}
-              className="absolute inset-0 w-full h-full object-cover"
-            />
-          </AnimatePresence>
-        </div>
 
         <div className="container mx-auto px-4 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
@@ -125,6 +94,7 @@ const [index, setIndex] = useState(0);
               </h1>
               <div className="flex gap-4 items-center mb-12">
                 <Button
+                onClick={scrollToNext}
                   size="lg"
                   className="bg-transparent border-2 border-white text-white hover:bg-white hover:text-black transition-all duration-300 rounded-full px-8"
                 >

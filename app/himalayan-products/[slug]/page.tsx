@@ -4,6 +4,7 @@ import Link from "next/link";
 import AddToCartButton from "@/components/Uui/AddToCartButton";
 import WishlistButton from "@/components/Uui/WishlistButton";
 import { getProducts } from "@/lib/supabase";
+import { products } from "@/data/products";
 
 
 
@@ -13,7 +14,6 @@ export default async function ProductPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const products = await getProducts();
   const prodt = products.find((p) => p.slug === slug);
 
   if (!prodt) notFound();

@@ -1,3 +1,4 @@
+"use client";
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { MapPin,ArrowRight } from 'lucide-react';
@@ -7,9 +8,12 @@ import {
   CarouselItem,
 } from "@/components/ui/carousel";
 import Image from 'next/image';
+import { useRouter } from 'next/navigation';
 
 
 export const DestinationsSection = () => {
+
+  const router = useRouter();
   const destinations = [
     { name: 'Kalpeshwar', tours: 176, image: "/assets/kalpeshwar.webp" },
     { name: 'Bansi Narayan', tours: 127, image: "https://images.unsplash.com/photo-1685208509027-f81d05e41cdf?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=687" },
@@ -110,6 +114,7 @@ export const DestinationsSection = () => {
         {/* View All Button */}
         <div className="text-center mt-12">
           <Button
+          onClick={()=> router.push('/beautiful-places-around-urgam')}
             aria-label='all destination page'
             variant="link"
             className="text-primary hover:text-primary/80 font-semibold"
