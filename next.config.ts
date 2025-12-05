@@ -3,14 +3,26 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   /* config options here */
    images: {
-    domains: [
-      "images.unsplash.com", // Unsplash images
-      "plus.unsplash.com",   // (Optional: another Unsplash CDN)
-      "cdn.pixabay.com",
-      "source.unsplash.com"
-    // (Optional: if you use Pixabay)
-    ],
-  },
+  remotePatterns: [
+    {
+      protocol: "https",
+      hostname: "images.unsplash.com",
+    },
+    {
+      protocol: "https",
+      hostname: "plus.unsplash.com",
+    },
+    {
+      protocol: "https",
+      hostname: "cdn.pixabay.com",
+    },
+    {
+      protocol: "https",
+      hostname: "source.unsplash.com",
+    }
+  ],
+},
+
 };
 
 export default nextConfig;

@@ -19,8 +19,8 @@ export default  function Home() {
    <CallToActionSection/>
    <TestimonialsCarousel/>
    <ContactSection/>
-  <LocationMap/>
-  <BlogSection />
+   <LocationMap/>
+   <BlogSection />
     </main>
   );
 }

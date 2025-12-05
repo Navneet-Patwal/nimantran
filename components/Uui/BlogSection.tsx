@@ -9,7 +9,7 @@ export const BlogSection = () => {
      
   return (
     <section className="py-20 bg-muted/20">
-      <div className="container px-4 md:lg:px-20">
+      <div className=" px-4 md:lg:px-20">
         {/* Section Header */}
         <div className="text-center mb-12">
           <p className="text-green-600 font-semibold tracking-widest uppercase">Useful Information</p>
@@ -45,9 +45,9 @@ export const BlogSection = () => {
                   <div className="flex items-center gap-1">
                     <CalendarDays size={16} /> {blog.date}
                   </div>
-                  <div className="flex items-center gap-1">
+                  {/* <div className="flex items-center gap-1">
                     <MessageSquare size={16} /> {blog.comments}
-                  </div>
+                  </div> */}
                   <div className="flex items-center gap-1">
                     <Eye size={16} /> {blog.views}
                   </div>

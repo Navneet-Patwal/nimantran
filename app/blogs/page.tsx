@@ -1,7 +1,7 @@
 // app/blogs/page.tsx
 import { getBlogs } from '@/lib/supabase';
 import TravelInsightClient from '@/components/Uui/TravelInsightClient';
-// ✅ Define Post type to match your Supabase rows
+//Define Post type to match your Supabase rows
 type Post = {
   slug: string;
   title: string;
@@ -12,7 +12,7 @@ type Post = {
   views?: number;
 };
 
-export const revalidate = 60; // ✅ Revalidate every 60s (ISR for better performance)
+export const revalidate = 60; //Revalidate every 60s (ISR for better performance)
 
 export default async function BlogsPage() {
   let posts:Post[] = [];
@@ -29,7 +29,7 @@ export default async function BlogsPage() {
     console.error('Unexpected error:', err);
   }
 
-  // ✅ Safety fallback to prevent client crash
+  //Safety fallback to prevent client crash
   if (!posts || posts.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center py-20 text-center">

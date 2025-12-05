@@ -171,9 +171,9 @@ export default function TravelInsightClient({ posts }: Props) {
                     <span>{post.date}</span>
                   </div>
                   <div className="flex items-center gap-3">
-                    <div className="flex items-center gap-1">
+                    {/* <div className="flex items-center gap-1">
                       <MessageCircle className="h-4 w-4" /> {post.comments ?? 0}
-                    </div>
+                    </div> */}
                     <div className="flex items-center gap-1">
                       <BarChart3 className="h-4 w-4" /> {post.views ?? 0}
                     </div>

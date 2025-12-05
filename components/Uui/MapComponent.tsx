@@ -96,12 +96,12 @@ export default function MapComponent({
                       {" "}
                       {d.description}{" "}
                     </p>
-                    <Link
+                    {/* <Link
                       href={`/destinations/${d.id}`}
                       className="block w-full text-center bg-primary !text-white py-2 rounded-md"
                     >
                       View Details{" "}
-                    </Link>
+                    </Link> */}
                   </div>
                 </motion.div>
               </Popup>
