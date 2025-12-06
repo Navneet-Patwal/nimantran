@@ -53,7 +53,7 @@ export default async function Blog({
             </p>
           </div>
 
-          <Card className="bg-white/80  backdrop-blur-sm border-none shadow-md rounded-2xl p-6 leading-relaxed">
+          <Card className=" bg-[#faf8f5]   border-none shadow-none rounded-2xl -mx-6 md:lg:p-6 leading-relaxed">
             <CardContent className="prose prose-lg max-w-none prose-p:text-[#3f3f3f] prose-headings:text-[#2b2b2b] prose-a:text-[#a87d5d]">
               <div
                 dangerouslySetInnerHTML={{ __html: blog.content }}

@@ -45,7 +45,7 @@ export const ContactSection = () => {
       </div>
 
       {/* Contact Form and Info Section */}
-      <div className="md:mx-20 lg:mx-20 mx-2 py-16">
+      <div className="mx-4 md:mx-20 lg:mx-20 mx-2 py-16">
         <div className="grid md:grid-cols-2 gap-12 items-start">
           {/* Left Side - Contact Info */}
           <div>

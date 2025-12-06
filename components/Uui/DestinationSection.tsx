@@ -73,7 +73,7 @@ export const DestinationsSection = () => {
     >
           <CarouselContent>
             {destinations.map((destination, index) => (
-            <CarouselItem key={index} className="md:basis-1/4 lg:basis-1/4 sm:basis-1/1">
+            <CarouselItem key={index} className=" basis-[85%] md:basis-1/4 lg:basis-1/4 sm:basis-1/2">
               <Card
               key={index}
               className="group relative overflow-hidden rounded-4xl border-0 shadow-lg hover:shadow-2xl transition-all duration-500 cursor-pointer animate-in fade-in duration-700"
@@ -92,7 +92,6 @@ export const DestinationsSection = () => {
                 {/* Content */}
                 <div className="absolute bottom-0 left-0 right-0 p-6 text-white">
                   <h3 className="text-3xl font-bold mb-2">{destination.name}</h3>
-                  <p className="text-white/90">{destination.tours} tours</p>
                 </div>
 
                 {/* Location Icon */}

@@ -67,14 +67,14 @@ export default function DestinationsPage() {
           </p>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 px-6 py-4 md:px-12">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 md:lg:gap-8 gap-2 px-4 py-2  md:lg:px-12">
           {destinations.map((d, i) => (
             <motion.div
               key={d.id}
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, delay: i * 0.07 }}
-              className="relative group h-[320px] rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-all cursor-pointer"
+              className="relative group h-[300px] rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-all cursor-pointer"
               onClick={() => {
                 setModalData(d);
                 setModalOpen(true);
