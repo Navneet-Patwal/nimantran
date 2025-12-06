@@ -26,7 +26,7 @@
     "leaflet-defaulticon-compatibility": "^0.1.2",
     "lucide-react": "^0.548.0",
     "motion": "^12.23.24",
-    "next": "16.0.0",
+    "next": "^16.0.7",
     "node-appwrite": "^20.0.0",
     "pdf-lib": "^1.17.1",
     "razorpay": "^2.9.6",
