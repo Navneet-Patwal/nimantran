@@ -15,14 +15,12 @@ export const DestinationsSection = () => {
 
   const router = useRouter();
   const destinations = [
-    { name: 'Kalpeshwar', tours: 176, image: "/assets/kalpeshwar.webp" },
-    { name: 'Bansi Narayan', tours: 127, image: "https://images.unsplash.com/photo-1685208509027-f81d05e41cdf?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=687" },
-    { name: 'Fyuli Narayan', tours: 210, image: "https://plus.unsplash.com/premium_photo-1661963658751-20d8722883b4?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=687" },
+    { name: 'Kalpeshwar', tours: 176, image: "/assets/kalpeshwarTemple.jpeg" },
+    { name: 'Bansi Narayan', tours: 127, image: "/assets/narayan.jpeg" },
+    { name: 'Fyuli Narayan', tours: 210, image: "/assets/bansi-narayan.jpg" },
     { name: 'Urgam Valley', tours: 155, image: "/assets/urgam-valley.webp" },
-    { name: 'Auli', tours: 176, image: "https://images.unsplash.com/photo-1664372912105-0f824435e707?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=687" },
-    { name: 'Badrinath', tours: 127, image: "https://images.unsplash.com/photo-1474140214938-f0295cf3d18e?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=687" },
-    { name: 'Mana Village', tours: 210, image: "https://plus.unsplash.com/premium_photo-1692660491259-5b05d6d91304?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=687" },
-    { name: 'Niti Valley', tours: 155, image: "https://plus.unsplash.com/premium_photo-1669741909423-80af85d64064?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=688" },
+    { name: 'Badrinath', tours: 127, image: "https://images.unsplash.com/photo-1601821139314-66a4d14cfc00?q=80&w=888&auto=format&fit=crop&ixlib=rb-4.1.0" },
+    { name: 'Auli', tours: 176, image: "https://images.unsplash.com/photo-1646584336975-5cee3191f95d?q=80&w=1332&auto=format&fit=crop&ixlib=rb-4.1.0" }
   ];
 
   return (
@@ -81,16 +79,16 @@ export const DestinationsSection = () => {
             >
               <div className="relative h-[400px] overflow-hidden">
                 <Image
-                  src={destination.image}
-                  alt={destination.name}
-                  width={100}
-                  height={200}
-                  className="w-full h-full object-cover rounded-xl transition-transform duration-700 group-hover:scale-110"
-                />
+  src={destination.image}
+  alt={destination.name}
+  fill
+  sizes="(max-width: 768px) 100vw, 33vw"
+  className="object-cover rounded-xl transition-transform duration-700 group-hover:scale-110"
+/>
                 <div className="absolute  rounded-xl h-full inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
                 
                 {/* Content */}
-                <div className="absolute bottom-0 left-0 right-0 p-6 text-white">
+                <div className="absolute bottom-0 left-0 right-0 p-6 text-background">
                   <h3 className="text-3xl font-bold mb-2">{destination.name}</h3>
                 </div>
 

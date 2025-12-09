@@ -33,13 +33,15 @@ export default async function Blog({
           {blog.image && (
   <div className="flex justify-center w-full">
     <div className="relative w-full max-w-3xl h-[300px] md:h-[450px] overflow-hidden rounded-2xl shadow-sm">
-      <Image
-        src={blog.image}
-        alt={blog.title}
-        fill
-        className="object-cover"
-        priority
-      />
+     <Image
+  src={blog.image}
+  alt={blog.title}
+  fill
+  sizes="(max-width: 768px) 100vw, 50vw"
+  quality={90}
+  className="object-cover"
+  priority
+/>
     </div>
   </div>
 )}

@@ -37,7 +37,7 @@ export const Footer = () => {
             </p>
             <span className="text-white text-sm">Follow us on</span>
             <div className="flex justify-center md:justify-start space-x-3 mt-4">
-              <Link href="#" aria-label="Facebook">
+              <Link href="https://www.facebook.com/chauhan11complex" aria-label="Facebook">
                 <Image src="/icons/facebook-48.svg" alt="Facebook" width={32} height={32} />
               </Link>
               <Link href="#" aria-label="Instagram">

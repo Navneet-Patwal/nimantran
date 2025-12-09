@@ -209,14 +209,12 @@ const features = [
             className="columns-1 sm:columns-2 md:columns-3 gap-4 space-y-4"
           >
             {[
-              'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80',
               '/assets/nimantran-homestay-urgam.webp',
-              'https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=80',
               '/assets/nimantran-homestay-arial-view.webp',
-              'https://images.unsplash.com/photo-1543248939-ff40856f65d4?auto=format&fit=crop&w=800&q=80',
               '/assets/nimantran-night-view.jpeg',
               '/assets/urgam-valley.webp',
               '/assets/nimantran-lobby.jpeg',
+              '/assets/nimantran-homstay-night.jpeg',
             ].map((src, i) => (
               <div key={i} className="relative overflow-hidden rounded-2xl group">
                 <Image
