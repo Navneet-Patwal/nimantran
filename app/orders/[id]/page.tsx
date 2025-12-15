@@ -127,6 +127,12 @@ export default function OrderDetailsPage() {
                 <IndianRupee size={14} /> {order.amount}
               </p>
             </div>
+                <div>
+  <strong>Address:</strong>{" "}
+  {order.address?.fullName}, {order.address?.phone},{" "}
+  {order.address?.address}, {order.address?.city},{" "}
+  {order.address?.state} - {order.address?.pincode}
+</div>
           </CardContent>
         </Card>
 

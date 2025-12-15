@@ -11,9 +11,9 @@ export async function POST(req: Request) {
 
   try {
     const body = await req.json()
-    console.log("📦 Order body received:", body)
+  
 
-    const { user_id, items, amount, payment_id } = body;
+    const { user_id, items, amount, payment_id, address} = body;
 
       const token = randomUUID();
 
@@ -26,6 +26,7 @@ export async function POST(req: Request) {
         payment_id,
         status: 'paid',
         access_token: token,
+        address: address,
         expires_at: new Date(Date.now() + 5 * 60 * 1000).toISOString(),
       },
     ])

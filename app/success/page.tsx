@@ -87,7 +87,7 @@ export default function SuccessPage({
           <Button
             variant="outline"
             className="w-full border-green-500 text-green-600 hover:bg-green-100"
-            onClick={() => router.push('/myorders')}
+            onClick={() => router.push('/dashboard')}
           >
             View My Orders
           </Button>
