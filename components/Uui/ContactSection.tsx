@@ -29,7 +29,7 @@ export const ContactSection = () => {
   };
 
   return (
-    <section id="#contact" className="relative px-0">
+    <section id="contact" className="relative px-0">
       {/* Hero Section */}
       <div
         className="relative h-[400px] flex items-center justify-center bg-cover bg-center"
@@ -79,7 +79,7 @@ export const ContactSection = () => {
                 <MailIcon className="w-6 h-6 text-primary flex-shrink-0 mt-1" />
                 <div>
                   <p className="text-foreground font-medium">
-                    nimantranhomestayurgam@gmail.com
+                    nimantranhomestay@gmail.com
                   </p>
                 </div>
               </div>
@@ -154,7 +154,7 @@ export const ContactSection = () => {
                 const body = encodeURIComponent(
                   `Name: ${data.name}\nEmail: ${data.email}\n\nMessage:\n${data.message}`
                 );
-                window.location.href = `mailto:navneetpatwal8006@gmail.com?subject=${subject}&body=${body}`;
+                window.location.href = `mailto:nimantranhomestay@gmail.com?subject=${subject}&body=${body}`;
               })}
               className="space-y-6"
             >

@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 
 export default function FloatingWhatsAppButton() {
-  const phoneNumber = "8126978639"; // Replace with your WhatsApp number
+  const phoneNumber = "8126978639"; 
   const message = encodeURIComponent(
     "Hello! I found your homestay and want to book a stay. Can you help me with more details?"
   );

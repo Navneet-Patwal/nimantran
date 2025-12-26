@@ -105,7 +105,7 @@ export default function TestimonialsCarousel() {
         {/* Testimonials */}
         <div className="mx-auto w-full overflow-hidden">
           <div className="flex justify-center gap-4 sm:gap-6">
-            <AnimatePresence mode="wait">
+            <AnimatePresence>
               {visibleTestimonials.map((t) => (
                 <motion.div
                   key={t.name}

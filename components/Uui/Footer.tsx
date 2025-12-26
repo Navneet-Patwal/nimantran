@@ -70,7 +70,7 @@ export const Footer = () => {
                 </Link>
               </li>
               <li>
-                <Link href="/contact" className="hover:text-temple-gold transition">
+                <Link href="/#contact" className="hover:text-temple-gold transition">
                   Contact
                 </Link>
               </li>

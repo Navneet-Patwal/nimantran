@@ -6,7 +6,7 @@ export const ContactHeader = () => {
                           <PhoneCall className="w-5 h-5 mx-2"/>
                           +91 81269 78639 |
                            <Mail className="w-5 h-5 mx-2"/>
-                           nimantran@gmail.com
+                           nimantranhomestay@gmail.com
                           </h1>
                       </div>
     );
