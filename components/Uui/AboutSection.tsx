@@ -1,10 +1,13 @@
+"use client";
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
+import { useRouter } from 'next/navigation';
 import { Award, BadgeIndianRupee, CalendarSync, CheckCircle2, CircleCheckBig } from 'lucide-react';
 import Image from 'next/image';
 
 
 export const AboutSection = () => {
+  const router = useRouter();
   const features = [
    {
     icon: <CircleCheckBig className="h-6 w-6 text-primary flex-shrink-0" />,
@@ -98,7 +101,9 @@ export const AboutSection = () => {
               ))}
             </div>
 
-            <Button className="bg-primary hover:bg-primary/90 text-white px-8 h-12 rounded-full">
+            <Button onClick={() => {
+              router.push('/about-nimantran-homestay-urgam');
+            }} className="bg-primary hover:bg-primary/90 text-white px-8 h-12 rounded-full">
               READ MORE <span className="ml-2">→</span>
             </Button>
           </div>

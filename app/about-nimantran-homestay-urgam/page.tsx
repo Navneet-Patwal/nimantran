@@ -6,11 +6,13 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Users, MapPin, Heart, Leaf, Mountain, Coffee, Camera, ChevronDown } from 'lucide-react';
 import { CallToActionSection } from '@/components/Uui/CallToAction';
 import { BlogSection } from '@/components/Uui/BlogSection';
+import { useRouter } from 'next/navigation';
 
 
 
 
 export default function AboutUs() {
+  const router = useRouter();
 const features = [
     {
       icon: <Heart className="h-8 w-8 text-white" />,
@@ -125,7 +127,9 @@ const features = [
               <strong> Kalpeshwar Temple</strong>, Nimantran offers a chance to live close to nature, wake up to
               birdsong, and witness life as it unfolds in the mountains.
             </p>
-            <Button className="bg-header text-white font-semibold rounded-full px-8 mt-4">
+            <Button 
+            onClick={()=>{ router.push("/homestay-booking")}}
+            className="bg-header text-white font-semibold rounded-full px-8 mt-4">
               Discover Our Rooms
             </Button>
           </motion.div>

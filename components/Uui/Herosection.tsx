@@ -25,6 +25,7 @@ import {
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { Carousel, CarouselContent } from "../ui/carousel";
+import { useRouter } from "next/navigation";
 export const Herosection = () => {
 
 const images = [
@@ -38,6 +39,8 @@ const alts = [
   "Mountain View Urgam",
   "Himalayas Urgam",
 ]
+
+const router = useRouter();
 
 const [index, setIndex] = useState(0);
 const [prevIndex, setPrevIndex] = useState(0);
@@ -94,7 +97,7 @@ const scrollToNext = () => {
               </h1>
               <div className="flex gap-4 items-center mb-12">
                 <Button
-                onClick={scrollToNext}
+                onClick={()=>{ router.push('/about-nimantran-homestay-urgam')}}
                   size="lg"
                   className="bg-transparent border-2 border-white text-white hover:bg-white hover:text-black transition-all duration-300 rounded-full px-8"
                 >
