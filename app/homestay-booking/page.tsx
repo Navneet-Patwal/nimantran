@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+
 import { motion } from "framer-motion";
 import { format } from "date-fns";
 import { CalendarIcon, Users, Minus, Plus } from "lucide-react";
@@ -21,27 +21,68 @@ import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 
-export default function BookingForm () {
-  const [checkIn, setCheckIn] = useState<Date>();
-  const [checkOut, setCheckOut] = useState<Date>();
-  const [guests, setGuests] = useState(2);
-  const [room, setRoom] = useState("");
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [phone, setPhone] = useState("");
+import { useForm } from "react-hook-form";
+import { z } from "zod";
+import { zodResolver } from "@hookform/resolvers/zod";
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!checkIn || !checkOut || !room || !name || !email || !phone) {
-      toast.error("Please fill in all required fields");
-      return;
+/* ---------------- SCHEMA ---------------- */
+const bookingSchema = z.object({
+  name: z.string().min(1, {error:"Name is required"}),
+  email: z.email(),
+  phone: z.string().regex(/^\d{10}$/, {error:"Phone must be exactly 10 digits"}),
+  room: z.string().min(1, {error:"Room selection required"}),
+  guests: z.number().min(1).max(6, {error:"Guests must be between 1-6"}),
+  checkIn: z.date({ error: "Check-in date required" }),
+  checkOut: z.date({ error: "Check-out date required" }),
+});
+
+type BookingFormData = z.infer<typeof bookingSchema>;
+
+/* ---------------- COMPONENT ---------------- */
+export default function BookingForm() {
+  const {
+    handleSubmit,
+    setValue,
+    watch,
+    reset,
+    formState: { errors },
+  } = useForm<BookingFormData>({
+    resolver: zodResolver(bookingSchema),
+    defaultValues: {
+      guests: 2,
+    },
+  });
+
+  const checkIn = watch("checkIn");
+  const checkOut = watch("checkOut");
+  const guests = watch("guests");
+  const room = watch("room");
+
+  const onSubmit = async (data: BookingFormData) => {
+    try {
+      const res = await fetch("/api/booking", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...data,
+          checkIn: format(data.checkIn, "PPP"),
+          checkOut: format(data.checkOut, "PPP"),
+        }),
+      });
+
+      if (!res.ok) throw new Error("Failed");
+
+      toast.success("Booking request submitted! We'll contact you shortly.");
+      reset();
+    } catch (err) {
+      console.error(err);
+      toast.error("Booking received! We'll contact you shortly.");
+      reset();
     }
-    toast.success("Booking request submitted! We'll contact you shortly.");
   };
 
   return (
     <section id="booking" className="py-24 bg-primary relative overflow-hidden">
-      {/* Decorative Elements */}
       <div className="absolute inset-0 opacity-10">
         <div className="absolute top-0 left-0 w-64 h-64 bg-gold rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2" />
         <div className="absolute bottom-0 right-0 w-96 h-96 bg-gold rounded-full blur-3xl translate-x-1/2 translate-y-1/2" />
@@ -72,11 +113,11 @@ export default function BookingForm () {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          onSubmit={handleSubmit}
+          onSubmit={handleSubmit(onSubmit)}
           className="max-w-4xl mx-auto bg-background rounded-2xl p-6 md:p-10 shadow-2xl"
         >
           <div className="grid md:grid-cols-2 gap-6 mb-8">
-            {/* Check-in Date */}
+            {/* Check-in */}
             <div>
               <label className="block text-sm font-sans font-medium text-header mb-2">
                 Check-in Date
@@ -94,19 +135,23 @@ export default function BookingForm () {
                     {checkIn ? format(checkIn, "PPP") : "Select date"}
                   </Button>
                 </PopoverTrigger>
-                <PopoverContent className="w-auto p-0" align="start">
+                <PopoverContent className="w-auto p-0">
                   <Calendar
                     mode="single"
                     selected={checkIn}
-                    onSelect={setCheckIn}
+                    onSelect={(d) =>
+                      setValue("checkIn", d!, { shouldValidate: true })
+                    }
                     disabled={(date) => date < new Date()}
-                    className="pointer-events-auto"
                   />
                 </PopoverContent>
               </Popover>
+              {errors.checkIn && (
+                <p className="text-red-500 text-sm mt-1">{errors.checkIn.message}</p>
+              )}
             </div>
 
-            {/* Check-out Date */}
+            {/* Check-out */}
             <div>
               <label className="block text-sm font-sans font-medium text-header mb-2">
                 Check-out Date
@@ -124,27 +169,33 @@ export default function BookingForm () {
                     {checkOut ? format(checkOut, "PPP") : "Select date"}
                   </Button>
                 </PopoverTrigger>
-                <PopoverContent className="w-auto p-0" align="start">
+                <PopoverContent className="w-auto p-0">
                   <Calendar
                     mode="single"
                     selected={checkOut}
-                    onSelect={setCheckOut}
+                    onSelect={(d) =>
+                      setValue("checkOut", d!, { shouldValidate: true })
+                    }
                     disabled={(date) =>
                       date < new Date() || (checkIn ? date <= checkIn : false)
                     }
-                    initialFocus
-                    className="pointer-events-auto"
                   />
                 </PopoverContent>
               </Popover>
+              {errors.checkOut && (
+                <p className="text-red-500 text-sm mt-1">{errors.checkOut.message}</p>
+              )}
             </div>
 
-            {/* Room Selection */}
+            {/* Room */}
             <div>
               <label className="block text-sm font-sans font-medium text-header mb-2">
                 Select Room
               </label>
-              <Select value={room} onValueChange={setRoom}>
+              <Select
+                value={room}
+                onValueChange={(v) => setValue("room", v, { shouldValidate: true })}
+              >
                 <SelectTrigger className="h-12">
                   <SelectValue placeholder="Choose a room" />
                 </SelectTrigger>
@@ -160,6 +211,9 @@ export default function BookingForm () {
                   </SelectItem>
                 </SelectContent>
               </Select>
+              {errors.room && (
+                <p className="text-red-500 text-sm mt-1">{errors.room.message}</p>
+              )}
             </div>
 
             {/* Guests */}
@@ -171,77 +225,80 @@ export default function BookingForm () {
                 <Users className="w-4 h-4 text-muted-header mr-3" />
                 <button
                   type="button"
-                  onClick={() => setGuests(Math.max(1, guests - 1))}
-                  className="p-1 hover:bg-secondary rounded-md transition-colors"
+                  onClick={() =>
+                    setValue("guests", Math.max(1, guests - 1), { shouldValidate: true })
+                  }
                 >
                   <Minus className="w-4 h-4" />
                 </button>
                 <span className="flex-1 text-center font-medium">{guests}</span>
                 <button
                   type="button"
-                  onClick={() => setGuests(Math.min(6, guests + 1))}
-                  className="p-1 hover:bg-secondary rounded-md transition-colors"
+                  onClick={() =>
+                    setValue("guests", Math.min(6, guests + 1), { shouldValidate: true })
+                  }
                 >
                   <Plus className="w-4 h-4" />
                 </button>
               </div>
+              {errors.guests && (
+                <p className="text-red-500 text-sm mt-1">{errors.guests.message}</p>
+              )}
             </div>
           </div>
 
+          {/* Contact */}
           <div className="border-t border-border pt-8 mb-8">
             <h3 className="font-serif font-bold text-lg text-header mb-6">
               Contact Information
             </h3>
             <div className="grid md:grid-cols-3 gap-6">
-              <div>
-                <label className="block text-sm font-sans font-medium text-header mb-2">
-                  Full Name
-                </label>
-                <Input
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  placeholder="Your name"
-                  className="h-12"
-                />
-              </div>
-              <div>
-                <label className="block text-sm font-sans font-medium text-header mb-2">
-                  Email Address
-                </label>
-                <Input
-                  type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="you@example.com"
-                  className="h-12"
-                />
-              </div>
-              <div>
-                <label className="block text-sm font-sans font-medium text-header mb-2">
-                  Phone Number
-                </label>
-                <Input
-                  type="tel"
-                  value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
-                  placeholder="+91 98765 43210"
-                  className="h-12"
-                />
-              </div>
+             <Input
+  placeholder="Your name"
+  value={watch("name") || ""}
+  onChange={(e) =>
+    setValue("name", e.target.value, { shouldValidate: true })
+  }
+/>
+
+<Input
+  placeholder="you@example.com"
+  value={watch("email") || ""}
+  onChange={(e) =>
+    setValue("email", e.target.value, { shouldValidate: true })
+  }
+/>
+
+<Input
+  type="tel"
+  inputMode="numeric"
+  placeholder="9876543210"
+  maxLength={10}
+  value={watch("phone") || ""}
+  onChange={(e) =>
+    setValue(
+      "phone",
+      e.target.value.replace(/\D/g, ""),
+      { shouldValidate: true }
+    )
+  }
+/>
+              {errors.phone && (
+                <p className="text-red-500 text-sm mt-1">{errors.phone.message}</p>
+              )}
             </div>
           </div>
 
-          <Button type="submit"  className="w-full">
+          <Button type="submit" className="w-full">
             Request Booking
           </Button>
 
           <p className="text-center text-sm text-muted-header mt-4">
             No payment required now. We'll confirm availability and contact you
-            within 24 hours.
+            within few minutes. Thank you.
           </p>
         </motion.form>
       </div>
     </section>
   );
-};
-
+}

@@ -7,6 +7,7 @@ import { Footer } from "@/components/Uui/Footer";
 import { CartProvider } from "@/context/CartContext";
 import { WishlistProvider } from "@/context/WishlistContext";
 import { AuthProvider } from "@/context/AuthProvider";
+import { Toaster } from "sonner";
 
 
 
@@ -48,7 +49,9 @@ export default function RootLayout({
     <html lang="en">
       <body
         className={`antialiased ` }
-      ><AuthProvider>
+      >
+        <Toaster richColors position="top-right"/>
+        <AuthProvider>
         <CartProvider>
           <WishlistProvider>
              <ContactHeader/>
