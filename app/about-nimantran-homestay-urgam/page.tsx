@@ -141,7 +141,7 @@ const features = [
             className="relative h-[420px] rounded-3xl overflow-hidden shadow-xl"
           >
             <Image
-              src="https://plus.unsplash.com/premium_photo-1724409832241-44aefa67f262?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=687"
+              src="/assets/20.jpeg"
               alt="Arial view of Nimantran Homestay in Urgam Valley"
               fill
               className="object-cover"
@@ -214,10 +214,27 @@ const features = [
           >
             {[
               '/assets/nimantran-homestay-urgam.webp',
-              '/assets/nimantran-homestay-arial-view.webp',
+              '/assets/2.jpeg',
               '/assets/nimantran-night-view.jpeg',
               '/assets/urgam-valley.webp',
-              '/assets/nimantran-lobby.jpeg',
+              '/assets/1.jpeg',
+              '/assets/3.jpeg',
+              '/assets/4.jpeg',
+              '/assets/5.jpeg',
+              '/assets/6.jpeg',
+              '/assets/7.jpeg',
+              '/assets/8.jpeg',
+              '/assets/9.jpeg',
+              '/assets/10.jpeg',
+              '/assets/11.jpeg',
+              '/assets/12.jpeg',
+              '/assets/13.jpeg',
+              '/assets/14.jpeg',
+              '/assets/15.jpeg',
+              '/assets/16.jpeg',
+              '/assets/17.jpeg',
+              '/assets/18.jpeg',
+              '/assets/19.jpeg',
               '/assets/nimantran-homstay-night.jpeg',
             ].map((src, i) => (
               <div key={i} className="relative overflow-hidden rounded-2xl group">

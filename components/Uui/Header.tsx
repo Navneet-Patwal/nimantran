@@ -10,7 +10,7 @@ import {
   MobileNavToggle,
   MobileNavMenu,
 } from "@/components/ui/resizable-navbar";
-import { Heart, ShoppingCart, User } from "lucide-react";
+import { Heart, ShoppingBag, ShoppingCart, User } from "lucide-react";
 import { useState } from "react";
 import { Badge } from "../ui/badge";
 import { useCart } from "@/context/CartContext";
@@ -62,7 +62,8 @@ export function Header() {
                 variant="ghost"
                 className="w-full rounded-full bg-grey-200/50"
               >
-               <ShoppingCart className="h-5 w-5" />
+               {/* <ShoppingCart className="h-5 w-5" /> */}
+               <ShoppingBag className="h-5 w-5" />
               <Badge className="absolute -top-1 -right-1 h-5 w-5 rounded-full p-0 flex items-center justify-center text-xs bg-primary">
                 {totalCartItems}
               </Badge>
@@ -123,7 +124,8 @@ export function Header() {
                 variant="ghost"
                 className="w-full rounded-full bg-grey-200/50"
               >
-               <ShoppingCart className="h-5 w-5" />
+               {/* <ShoppingCart className="h-5 w-5" /> */}
+               <ShoppingBag className="h-5 w-5" />
               <Badge className="absolute -top-1 -right-1 h-5 w-5 rounded-full p-0 flex items-center justify-center text-xs bg-primary">
                 {totalCartItems}
               </Badge>

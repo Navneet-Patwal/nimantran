@@ -21,6 +21,7 @@ import {
   ChevronRight,
   CalendarPlus,
   CalendarMinus,
+  Coffee,
 } from "lucide-react";
 import Image from "next/image";
 import { motion } from "framer-motion";
@@ -96,6 +97,7 @@ const scrollToNext = () => {
                 Enjoy the beautiful Urgam Valley & Himalayas
               </h1>
               <div className="flex gap-4 items-center mb-12">
+
                 <Button
                 onClick={()=>{ router.push('/about-nimantran-homestay-urgam')}}
                   size="lg"
@@ -103,7 +105,10 @@ const scrollToNext = () => {
                 >
                   EXPLORE <span className="ml-2">→</span>
                 </Button>
-                <motion.div
+
+              
+                {/* Video playing Pulsating green button*/}
+                {/* <motion.div
                   className="z-40"
                   initial={{ scale: 0, opacity: 0 }}
                   animate={{ scale: 1, opacity: 1 }}
@@ -119,7 +124,7 @@ const scrollToNext = () => {
                   >
                     <Play className="h-6 w-6 fill-white" />
 
-                    {/* Smooth pulsing ring */}
+                   
                     <motion.div
                       className="absolute inset-0 rounded-full border-2 border-primary"
                       animate={{
@@ -133,7 +138,7 @@ const scrollToNext = () => {
                       }}
                     />
                   </Button>
-                </motion.div>
+                </motion.div> */}
               </div>
 
               {/* Navigation Arrows */}
@@ -159,7 +164,7 @@ const scrollToNext = () => {
             </div>
 
             {/* Right Side - Search Form */}
-            <div className="animate-in fade-in slide-in-from-bottom-5 duration-300 delay-200 lg:ml-auto lg:self-end lg:translate-y-12">
+            {/* <div className="animate-in fade-in slide-in-from-bottom-5 duration-300 delay-200 lg:ml-auto lg:self-end lg:translate-y-12">
               <div className="bg-muted rounded-2xl p-6 shadow-2xl max-w-lg">
                 <div className="grid grid-cols-2 gap-4">
                   <div className="relative col-span-2 lg:col-span-1">
@@ -184,7 +189,10 @@ const scrollToNext = () => {
                   </Button>
                 </div>
               </div>
-            </div>
+            </div> */}
+
+
+
           </div>
         </div>
 
@@ -258,11 +266,11 @@ const scrollToNext = () => {
       {/* Vision / Future */}
       <div className="flex flex-col md:flex-row justify-center items-center">
         <div className="text-4xl font-bold text-foreground mr-2 mb-2">
-          +3
+          0%
         </div>
         <div>
-          <p className="text-muted-foreground text-left">New experiences</p>
-          <p className="text-muted-foreground text-left">coming soon in 2025</p>
+          <p className="text-muted-foreground text-left">Stress</p>
+          <p className="text-muted-foreground text-left">Guaranteed</p>
         </div>
       </div>
     </div>
