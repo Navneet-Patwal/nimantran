@@ -39,10 +39,10 @@ export function Header() {
       name: "Blogs",
       link: "/blogs",
     },
-    // {
-    //   name: "Shop",
-    //   link: "/himalayan-products",
-    // }
+    {
+      name: "Shop",
+      link: "/himalayan-products",
+    }
   ];
  
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -56,7 +56,7 @@ export function Header() {
         <NavBody>
           <NavbarLogo />
           <NavItems items={navItems} />
-          {/* <div className="flex items-center gap-4">
+          <div className="flex items-center gap-4">
             <NavbarButton href="/cart"
                 onClick={() => {}}
                 variant="ghost"
@@ -90,7 +90,7 @@ export function Header() {
                <User className="h-5 w-5 text-white" />
               </NavbarButton>
               
-          </div> */}
+          </div>
         </NavBody>
  
         {/* Mobile Navigation */}
@@ -117,7 +117,7 @@ export function Header() {
                 <span className="block">{item.name}</span>
               </a>
             ))}
-            {/* <div className="flex items-left gap-4">
+            <div className="flex items-left gap-4">
             <NavbarButton href="/cart"
                 onClick={() => {}}
                 variant="ghost"
@@ -152,7 +152,7 @@ export function Header() {
                <User className="h-5 w-5 text-white" />
               </NavbarButton>
               
-          </div> */}
+          </div>
           </MobileNavMenu>
         </MobileNav>
       </Navbar>

@@ -7,6 +7,7 @@ import { Users, MapPin, Heart, Leaf, Mountain, Coffee, Camera, ChevronDown } fro
 import { CallToActionSection } from '@/components/Uui/CallToAction';
 import { BlogSection } from '@/components/Uui/BlogSection';
 import { useRouter } from 'next/navigation';
+import DomeGallery  from '@/components/DomeGallery';
 
 
 
@@ -153,10 +154,10 @@ const features = [
       {/* WHY STAY WITH US */}
       <section className="py-24 md:lg:-mx-20 bg-muted/80">
         <div className="max-w-7xl mx-auto px-6 text-center">
-          <h2 className="text-4xl text-heaader font-bold mb-12">Why Stay at Nimantran?</h2>
+          <h2 className="text-4xl text-header font-bold mb-12">Why Stay at Nimantran?</h2>
           <div className="max-w-7xl mx-auto px-6 text-center mb-14">
         <p className="text-sm uppercase tracking-widest text-lime-600 font-semibold">Why Stay With Us</p>
-        <h2 className="text-4xl md:text-5xl font-bold text-gray-800 mt-2">The Nimantran Experience</h2>
+        <h2 className="text-4xl md:text-5xl font-bold text-header mt-2">The Nimantran Experience</h2>
         <p className="text-header mt-3 max-w-2xl mx-auto">
           Blending comfort, sustainability, and culture — our homestay redefines your Urgam Valley experience.
         </p>
@@ -196,9 +197,38 @@ const features = [
       </section>
 
       {/* PHOTO GALLERY SECTION */}
-      <section className="py-24 bg-muted/20">
+      <section className="pt-24 pb-12 bg-muted/20">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center mb-12">
+        <Users className="mx-auto mb-4 h-8 w-8 text-primary" />
+        <h2 className="text-4xl text-header font-bold text-center mb-12">Our Happy Guests</h2>
+        <motion.div
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            transition={{ duration: 1 }}
+            className="columns-1 sm:columns-2 md:columns-3 gap-4 space-y-4"
+          >
+            {[
+              '/assets/guests/raghav-juyal-at-nimantran.jpeg',
+              '/assets/guests/raghav-juyal-in-urgam.jpeg',
+              '/assets/guests/nimantran-guets.jpeg',
+              '/assets/guests/nimantran-hometsay.jpeg',
+              '/assets/guests/nimantran-owner.jpeg',
+              '/assets/guests/raghav-juyal.jpeg',
+              '/assets/guests/raghav-juyal-in-uttarakhand.jpeg',
+
+            ].map((src, i) => (
+              <div key={i} className="relative overflow-hidden rounded-2xl group">
+                <Image
+                  src={src}
+                  alt={`Nimantran Homestay photo ${i + 1}`}
+                  width={800}
+                  height={600}
+                  className="object-cover w-full h-auto-3/4 group-hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+            ))}
+          </motion.div>
+          <div className="text-center ">
             <Camera className="mx-auto mb-4 h-8 w-8 text-primary" />
             <h2 className="text-4xl text-header font-bold mb-3">Our Gallery</h2>
             <p className="text-header/90 max-w-2xl mx-auto">
@@ -206,7 +236,7 @@ const features = [
             </p>
           </div>
 
-          <motion.div
+          {/* <motion.div
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             transition={{ duration: 1 }}
@@ -245,9 +275,18 @@ const features = [
                 />
               </div>
             ))}
-          </motion.div>
+          </motion.div> */}
         </div>
       </section>
+       <div className="bg-muted/80" style={{ width: '100vw', height: '100vh' }}>
+      <DomeGallery
+        fit={1}
+        minRadius={1200}
+        segments={28}
+        maxVerticalRotationDeg={12}
+        grayscale={false}
+      />
+    </div>
 
       {/* CTA */}
       <CallToActionSection/>
