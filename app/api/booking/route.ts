@@ -1,22 +1,43 @@
 import { NextResponse } from "next/server";
+import { supabase } from "@/lib/supabase";
 
 export async function POST(req: Request) {
-  try {
-    const data = await req.json();
+
   
+  try {
+    const data1 = await req.json();
+    console.log("Received booking data:", data1);
+    const {data, error } = await supabase
+      .from("bookings")
+      .insert({
+       name: data1.name,
+       room_type: data1.room,
+  email: data1.email,
+  user_id: data1.userId,
+  guests: data1.guests,
+  phone: data1.phone,
+  check_in: data1.checkIn,
+  check_out: data1.checkOut,
+      });
+
+    console.log({ data, error });
+  
+  
+
+
 
     const text = `
 📩 NEW BOOKING REQUEST
 
-👤 Name: ${data.name}
-📞 Phone: ${data.phone}
-📧 Email: ${data.email}
+👤 Name: ${data1.name}
+📞 Phone: ${data1.phone}
+📧 Email: ${data1.email}
 
-🏨 Room: ${data.room}
-👥 Guests: ${data.guests}
+🏨 Room: ${data1.room}
+👥 Guests: ${data1.guests}
 
-📅 Check-in: ${data.checkIn}
-📅 Check-out: ${data.checkOut}
+📅 Check-in: ${data1.checkIn}
+📅 Check-out: ${data1.checkOut}
 `;
 
     const url = `https://api.telegram.org/bot${process.env.TG_BOT_TOKEN}/sendMessage`;

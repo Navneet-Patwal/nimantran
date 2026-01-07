@@ -9,6 +9,8 @@ import TestimonialsCarousel from "@/components/Uui/Testimonial";
 import LocationMap  from "@/components/Uui/LocationMap";
 import { BlogSection } from "@/components/Uui/BlogSection";
 import HomeGallery from "@/components/Uui/HomeGallery";
+import { BookingComponent } from "@/components/Uui/BookingComponent";
+
 
 
 export default  function Home() {

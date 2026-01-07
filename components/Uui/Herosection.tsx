@@ -73,7 +73,7 @@ const scrollToNext = () => {
     <>
       <section className="relative min-h-[600px] flex items-center">
         {/* Background Carousel */}
-<div className="absolute inset-0 z-0 max-h-screen overflow-hidden">
+
   <AnimatePresence>
     <motion.img
       key={index} 
@@ -83,10 +83,10 @@ const scrollToNext = () => {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 2, ease: "easeInOut" }}
-      className="absolute inset-0 w-full h-full object-cover"
+      className="absolute inset-0 w-full h-[600px] object-cover"
     />
   </AnimatePresence>
-</div>
+
 
 
         <div className="container mx-auto px-4 relative z-10">

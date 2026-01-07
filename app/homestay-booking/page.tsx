@@ -20,6 +20,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
+import useAuth from "@/hooks/useAuth";
 
 import { useForm } from "react-hook-form";
 import { z } from "zod";
@@ -40,6 +41,9 @@ type BookingFormData = z.infer<typeof bookingSchema>;
 
 /* ---------------- COMPONENT ---------------- */
 export default function BookingForm() {
+
+const { user, loading } = useAuth(); 
+
   const {
     handleSubmit,
     setValue,
@@ -65,8 +69,9 @@ export default function BookingForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...data,
-          checkIn: format(data.checkIn, "PPP"),
-          checkOut: format(data.checkOut, "PPP"),
+          userId: user?.id,
+          checkIn: format(data.checkIn, "yyyy-MM-dd"),
+          checkOut: format(data.checkOut, "yyyy-MM-dd"),
         }),
       });
 

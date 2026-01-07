@@ -2,6 +2,7 @@
 import { Button } from '@/components/ui/button';
 import {  CalendarDays, Mail } from 'lucide-react';
 import { useRouter } from 'next/navigation';
+import { BookingComponent } from './BookingComponent';
 
 export const CallToActionSection = () => {
   const router = useRouter();
@@ -15,7 +16,7 @@ export const CallToActionSection = () => {
           Are you ready for your cozy stay in Nimantran?
         </h2>
         <div className="flex flex-col sm:flex-row gap-4 justify-center items-center animate-in fade-in slide-in-from-bottom-7 duration-700 delay-200">
-          <Button 
+          {/* <Button 
           onClick={()=>{ router.push('homestay-booking')}}
             size="lg" 
             variant="secondary"
@@ -23,16 +24,17 @@ export const CallToActionSection = () => {
           >
             <CalendarDays className="mr-1 h-5 w-5" />
             BOOK STAYS
-          </Button>
+          </Button> */}
+          <BookingComponent/>
           <Button
           onClick={()=>{
             router.push("/#contact")
           }} 
             size="lg" 
             variant="outline"
-            className="border-2 border-white bg-transparent text-white hover:bg-white hover:text font-semibold px-2 py-3 h-auto rounded-lg transition-all duration-300"
+            className="border-2 border-white bg-transparent text-white hover:bg-white hover:text font-semibold py-3 h-auto rounded-lg transition-all duration-300"
           >
-            <Mail className="mr-1 h-5 w-5" />
+            <Mail className=" h-5 w-5" />
             CONTACT US
           </Button>
         </div>
