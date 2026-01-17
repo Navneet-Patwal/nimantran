@@ -10,11 +10,16 @@ import { products } from "@/data/products";
 
 export default function CartPage() {
   const { cart, removeFromCart } = useCart();
+
+
+  const whatsappNumber = "8126978639"
  
 
  
 
   const items = products.filter((p) => cart.find((item) => item.id === p.id));
+
+
 
   if (!items.length)
     return (
@@ -44,6 +49,47 @@ export default function CartPage() {
     const item = cart.find((i) => i.id === product.id);
     return acc + product.price * (item?.quantity || 1);
   }, 0);
+
+
+  const itemsWithQty = items.map((product) => {
+  const cartItem = cart.find((i) => i.id === product.id);
+  return {
+    name: product.name,
+    price: product.price,
+    quantity: cartItem?.quantity || 1,
+  };
+});
+
+const message = encodeURIComponent(
+  `Hello, I want to order:\n\n` +
+  itemsWithQty
+    .map(
+      (item, index) =>
+        `${index + 1}. ${item.name}\nQty: ${item.quantity}\nPrice: ₹${item.price}\n`
+    )
+    .join("\n") +
+  `\nTotal Amount: ₹${totalPrice}`
+);
+
+
+const telegramNotification = async () => {
+    await fetch("/api/shopping", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({
+    items: itemsWithQty,
+    total: totalPrice,
+  }),
+});
+}
+
+
+const handleClick = () => {
+telegramNotification();
+  const whatsappURL = `https://wa.me/${whatsappNumber}?text=${message}`;
+  window.open(whatsappURL, "_blank");
+};
+
 
   return (
     <section className="max-w-7xl mx-auto px-6 py-16">
@@ -121,11 +167,12 @@ export default function CartPage() {
           <span>Total:</span>
           <span>₹{totalPrice.toLocaleString()}</span>
         </div>
-        <Link
-        href="/checkout"
+        <Button
+          onClick={handleClick}
          className="bg-primary text-white px-8 py-3 rounded-xl text-lg font-medium hover:bg-primary/90 transition">
-          Proceed to Checkout
-        </Link>
+          Order on 
+          <Image src="/icons/whatsapp-transparent.svg" alt="WhatsApp" width={30} height={30} className="inline-block ml-2 mb-1"/>  
+        </Button>
       </motion.div>
     </section>
   );

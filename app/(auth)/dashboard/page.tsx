@@ -81,14 +81,17 @@ export default function DashboardPage() {
         </div>
 
         <nav className="space-y-3 text-gray-700">
-          <SidebarLink icon={<LayoutDashboard size={18} />} text="Dashboard" />
+          <SidebarLink icon={<LayoutDashboard size={18} />} text="Dashboard" onClick={() => router.push("/dashboard")}/>
           <SidebarLink icon={<Package size={18} />} text="My Orders" />
           <SidebarLink icon={<Settings size={18} />} text="Settings" />
           <SidebarLink icon={<Lock size={18} />} text="Security" />
           <SidebarLink
             icon={<LogOut size={18} />}
             text="Logout"
-            onClick={() => supabase.auth.signOut()}
+            onClick={() =>{ supabase.auth.signOut();
+            router.push('/authentication');
+            }
+          }
           />
         </nav>
       </aside>
@@ -98,8 +101,8 @@ export default function DashboardPage() {
         <header className="flex flex-col sm:flex-row sm:items-center sm:justify-between">
           <h1 className="text-3xl font-bold text-header">My Dashboard</h1>
           <div className="flex gap-3 mt-4 sm:mt-0">
-            <StatCard icon={<Package />} label="Orders" value={orders.length} />
-            <StatCard icon={<CalendarDays/> } label="Booking" value={1}/>
+            <StatCard icon={<Package />} label="Orders"  />
+            <StatCard icon={<CalendarDays/> } label="Booking" />
           </div>
         </header>
 

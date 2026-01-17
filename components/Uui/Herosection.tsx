@@ -22,11 +22,13 @@ import {
   CalendarPlus,
   CalendarMinus,
   Coffee,
+  Check,
 } from "lucide-react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { Carousel, CarouselContent } from "../ui/carousel";
 import { useRouter } from "next/navigation";
+import CheckAvailablity from "./CheckAvailablity";
 export const Herosection = () => {
 
 const images = [
@@ -89,7 +91,7 @@ const scrollToNext = () => {
 
 
 
-        <div className="container mx-auto px-4 relative z-10">
+        <div className="container bg-transparent mx-auto px-4 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
             {/* Left Side - Hero Content */}
             <div className="animate-in mx-auto fade-in slide-in-from-bottom-5 duration-700">
@@ -190,6 +192,7 @@ const scrollToNext = () => {
                 </div>
               </div>
             </div> */}
+            <CheckAvailablity />
 
 
 

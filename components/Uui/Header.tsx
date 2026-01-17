@@ -81,14 +81,14 @@ export function Header() {
               </Badge>
               </NavbarButton>
              
-              <NavbarButton
+              {/* <NavbarButton
               href={user?'/dashboard':'/authentication'}
                 onClick={() => setIsMobileMenuOpen(false)}
                 variant="primary"
                 className="rounded-full bg-primary"
               >
                <User className="h-5 w-5 text-white" />
-              </NavbarButton>
+              </NavbarButton> */}
               
           </div>
         </NavBody>
@@ -143,14 +143,14 @@ export function Header() {
               </Badge>
               </NavbarButton>
              
-              <NavbarButton
+              {/* <NavbarButton
                 href={user?'/dashboard':'/authentication'}
                 onClick={() => setIsMobileMenuOpen(false)}
                 variant="primary"
                 className="rounded-full bg-primary"
               >
                <User className="h-5 w-5 text-white" />
-              </NavbarButton>
+              </NavbarButton> */}
               
           </div>
           </MobileNavMenu>
