@@ -85,7 +85,7 @@ const scrollToNext = () => {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 2, ease: "easeInOut" }}
-      className="absolute inset-0 w-full h-[600px] object-cover"
+      className="absolute inset-0 w-full h-[590px] object-cover"
     />
   </AnimatePresence>
 
@@ -192,7 +192,7 @@ const scrollToNext = () => {
                 </div>
               </div>
             </div> */}
-            <CheckAvailablity />
+            {/* <CheckAvailablity /> */}
 
 
 
