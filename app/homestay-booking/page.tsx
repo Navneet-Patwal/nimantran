@@ -40,7 +40,7 @@ const bookingSchema = z.object({
 
 type BookingFormData = z.infer<typeof bookingSchema>;
 
-const WHATSAPP_NUMBER = "8394079415";
+const WHATSAPP_NUMBER = "8126978639";
 
 /* ---------------- COMPONENT ---------------- */
 export default function BookingForm() {
