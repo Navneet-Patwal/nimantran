@@ -22,7 +22,7 @@ export default  function Home() {
    <WhyChooseSection/>
    <HomeGallery/>
    <CallToActionSection/>
-   <TestimonialsCarousel/>
+   {/* <TestimonialsCarousel/> */}
    <ContactSection/>
    <LocationMap/>
    <BlogSection />

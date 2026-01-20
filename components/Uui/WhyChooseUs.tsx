@@ -105,9 +105,11 @@ export const WhyChooseSection = () => {
               ))}
             </Accordion>
 
-            <Button className="bg-primary hover:bg-primary/90 text-white px-8 h-12 rounded-full">
+            {/* view stays button */}
+
+            {/* <Button className="bg-primary hover:bg-primary/90 text-white px-8 h-12 rounded-full">
               VIEW STAYS <span className="ml-2">→</span>
-            </Button>
+            </Button> */}
           </div>
         </div>
       </div>
