@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { Users, MapPin, Heart, Leaf, Mountain, Coffee, Camera, ChevronDown } from 'lucide-react';
+import { Users, MapPin, Heart, Leaf, Mountain, Coffee, Camera, ChevronDown, MountainSnow } from 'lucide-react';
 import { CallToActionSection } from '@/components/Uui/CallToAction';
 import { BlogSection } from '@/components/Uui/BlogSection';
 import { useRouter } from 'next/navigation';
@@ -228,13 +228,7 @@ const features = [
               </div>
             ))}
           </motion.div>
-          <div className="text-center ">
-            <Camera className="mx-auto mb-4 h-8 w-8 text-primary" />
-            <h2 className="text-4xl text-header font-bold mb-3">Our Gallery</h2>
-            <p className="text-header/90 max-w-2xl mx-auto">
-              A glimpse of life at Nimantran Homestay — our guests, the views, and the warmth of Urgam Valley.
-            </p>
-          </div>
+          
 
           {/* <motion.div
             initial={{ opacity: 0 }}
@@ -278,6 +272,52 @@ const features = [
           </motion.div> */}
         </div>
       </section>
+
+
+      <section className="py-24 px-6 bg-muted mx-auto">
+         <div className="max-w-7xl mx-auto px-6">
+        <MountainSnow className="mx-auto mb-4 h-8 w-8 text-primary" />
+        <h2 className="text-4xl text-header font-bold text-center mb-12">Banga Pani Trek</h2>
+        <motion.div
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            transition={{ duration: 1 }}
+            className="columns-1 sm:columns-2 md:columns-3 gap-4 space-y-4"
+          >
+            {[
+              '/assets/banga-pani-trek/banga-pani-trek-1.jpeg',
+              '/assets/banga-pani-trek/banga-pani-trek-2.jpeg',
+              '/assets/banga-pani-trek/banga-pani-trek-3.jpeg',
+              '/assets/banga-pani-trek/banga-pani-trek-4.jpeg',
+              '/assets/banga-pani-trek/banga-pani-trek-5.jpeg',
+              '/assets/banga-pani-trek/banga-pani-trek-6.jpeg',
+              '/assets/banga-pani-trek/banga-pani-trek-7.jpeg',
+
+
+            ].map((src, i) => (
+              <div key={i} className="relative overflow-hidden rounded-2xl group">
+                <Image
+                  src={src}
+                  alt={`Nimantran Homestay photo ${i + 1}`}
+                  width={800}
+                  height={600}
+                  className="object-cover w-full h-auto-3/4 group-hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+            ))}
+          </motion.div>
+          </div>
+        </section>
+
+
+      <section className='pt-24 pb-12 bg-muted/20'>
+       <div className="text-center ">
+            <Camera className="mx-auto mb-4 h-8 w-8 text-primary" />
+            <h2 className="text-4xl text-header font-bold mb-3">Our Gallery</h2>
+            <p className="text-header/90 max-w-2xl mx-auto mb-2">
+              A glimpse of life at Nimantran Homestay — our guests, the views, and the warmth of Urgam Valley.
+            </p>
+          </div>
        <div className="bg-muted/80" style={{ width: '100vw', height: '100vh' }}>
       <DomeGallery
         fit={1}
@@ -287,6 +327,7 @@ const features = [
         grayscale={false}
       />
     </div>
+    </section>
 
       {/* CTA */}
       <CallToActionSection/>
