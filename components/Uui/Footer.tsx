@@ -101,9 +101,8 @@ export const Footer = () => {
         <div className="border-t border-white pt-6 flex flex-col md:flex-row justify-between items-center text-sm text-gray-300">
           <p>&copy; {currentYear} Nimantran Homestay Urgam. All Rights Reserved.</p>
           <div className="flex space-x-4 mt-3 md:mt-0">
-            <Link href="#" className="hover:text-temple-gold">Privacy Policy</Link>
-            <Link href="#" className="hover:text-temple-gold">Terms</Link>
-            <Link href="#" className="hover:text-temple-gold">Cookies</Link>
+            Made by
+            <Link  href="https://www.instagram.com/__navneet_patwal" className="hover:text-gold ml-2">Navneet Patwal</Link>
           </div>
         </div>
       </div>
