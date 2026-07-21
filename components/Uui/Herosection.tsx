@@ -83,11 +83,11 @@ const scrollToNext = () => {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 2, ease: "easeInOut" }}
-      className="absolute inset-0 w-full h-full object-cover z-10"
+      className="absolute inset-0 w-full h-full object-cover z-0"
     />
   </AnimatePresence>
 
-  <div className="container mx-auto px-4 relative">
+  <div className="container mx-auto px-4 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
             {/* Left Side - Hero Content */}
             <div className="animate-in mx-auto fade-in slide-in-from-bottom-5 duration-700">
